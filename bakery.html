@@ -1,0 +1,3247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bakery | London Bakers & Sweets</title>
+ 
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* ===== SEARCH BAR STYLES ===== */
+    /* ===== LONDON BAKERS & SWEETS - MAIN STYLESHEET ===== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+/* ===== CSS VARIABLES ===== */
+:root {
+  --brown-dark: #3b1f0a;
+  --brown-mid: #7b3f1e;
+  --brown-light: #c47d3e;
+  --cream: #fdf6ec;
+  --cream-dark: #f5e6ce;
+  --gold: #d4a843;
+  --gold-light: #f0c97a;
+  --pink: #e8a0b0;
+  --pink-light: #fce4ec;
+  --white: #ffffff;
+  --text-dark: #2c1a0e;
+  --text-mid: #5c3d2e;
+  --shadow-warm: 0 20px 60px rgba(59,31,10,0.15);
+  --shadow-gold: 0 10px 40px rgba(212,168,67,0.3);
+  --gradient-hero: linear-gradient(135deg, #3b1f0a 0%, #7b3f1e 40%, #c47d3e 100%);
+  --gradient-gold: linear-gradient(135deg, #d4a843, #f0c97a, #d4a843);
+  --gradient-cream: linear-gradient(180deg, #fdf6ec 0%, #f5e6ce 100%);
+}
+
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; overflow-x: hidden; }
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ===== CUSTOM CURSOR ===== */
+.cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+  mix-blend-mode: multiply;
+}
+.cursor-follower {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease, width 0.3s, height 0.3s;
+  opacity: 0.6;
+}
+body:hover .cursor { opacity: 1; }
+
+/* ===== LOADER ===== */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: var(--brown-dark);
+  z-index: 99997;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+#loader.hidden { opacity: 0; visibility: hidden; }
+.loader-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  color: var(--gold);
+  letter-spacing: 4px;
+  animation: loaderPulse 1.5s ease-in-out infinite;
+}
+.loader-bar {
+  width: 200px; height: 3px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  margin-top: 20px;
+  overflow: hidden;
+}
+.loader-progress {
+  height: 100%;
+  background: var(--gradient-gold);
+  border-radius: 2px;
+  animation: loaderFill 2s ease forwards;
+}
+@keyframes loaderPulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(0.97)} }
+@keyframes loaderFill { 0%{width:0} 100%{width:100%} }
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0 40px;
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.4s ease;
+  background: transparent;
+}
+.navbar.scrolled {
+  background: rgba(59,31,10,0.97);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.nav-logo-icon {
+  width: 44px; height: 44px;
+  background: var(--gradient-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  box-shadow: 0 4px 15px rgba(212,168,67,0.4);
+  transition: transform 0.3s;
+}
+.nav-logo:hover .nav-logo-icon { transform: rotate(20deg) scale(1.1); }
+.nav-logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--gold);
+  line-height: 1.2;
+  letter-spacing: 1px;
+}
+.nav-logo-text span { display: block; font-size: 0.65rem; color: var(--cream-dark); font-family: 'Montserrat', sans-serif; letter-spacing: 3px; font-weight: 300; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--cream-dark);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border-radius: 25px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.nav-links a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-gold);
+  border-radius: 25px;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+  z-index: -1;
+}
+.nav-links a:hover { color: var(--brown-dark); }
+.nav-links a:hover::before { transform: scaleX(1); }
+
+.nav-cart {
+  position: relative;
+  background: var(--gradient-gold);
+  border: none;
+  border-radius: 50%;
+  width: 44px; height: 44px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-gold);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.nav-cart:hover { transform: scale(1.1) rotate(-5deg); box-shadow: 0 15px 40px rgba(212,168,67,0.5); }
+.cart-count {
+  position: absolute;
+  top: -5px; right: -5px;
+  background: #e53935;
+  color: white;
+  border-radius: 50%;
+  width: 20px; height: 20px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: cartBounce 0.4s ease;
+}
+@keyframes cartBounce { 0%{transform:scale(0)} 60%{transform:scale(1.3)} 100%{transform:scale(1)} }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+}
+.hamburger span {
+  display: block;
+  width: 25px; height: 2px;
+  background: var(--gold);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.1);
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+@keyframes heroZoom { 0%{transform:scale(1.1)} 100%{transform:scale(1.2) translateX(-2%)} }
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(59,31,10,0.93) 0%, rgba(123,63,30,0.8) 50%, rgba(59,31,10,0.7) 100%);
+}
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.particle {
+  position: absolute;
+  width: 4px; height: 4px;
+  background: var(--gold-light);
+  border-radius: 50%;
+  animation: particleFloat linear infinite;
+  opacity: 0;
+}
+@keyframes particleFloat {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  padding: 0 60px;
+  animation: heroSlideIn 1.2s ease forwards;
+  opacity: 0;
+  transform: translateY(40px);
+}
+@keyframes heroSlideIn { to { opacity:1; transform:translateY(0); } }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(212,168,67,0.15);
+  border: 1px solid rgba(212,168,67,0.4);
+  border-radius: 25px;
+  padding: 6px 18px;
+  color: var(--gold-light);
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  animation: badgePulse 2s ease-in-out infinite;
+}
+@keyframes badgePulse { 0%,100%{box-shadow:0 0 0 0 rgba(212,168,67,0.3)} 50%{box-shadow:0 0 0 10px rgba(212,168,67,0)} }
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.05;
+  margin-bottom: 20px;
+}
+.hero-title .gold { color: var(--gold); font-style: italic; }
+.hero-title .outline {
+  -webkit-text-stroke: 2px var(--gold);
+  color: transparent;
+}
+
+.hero-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  color: rgba(253,246,236,0.85);
+  margin-bottom: 40px;
+  line-height: 1.7;
+  font-style: italic;
+}
+
+.hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+
+.btn-primary {
+  background: var(--gradient-gold);
+  color: var(--brown-dark);
+  border: none;
+  padding: 16px 36px;
+  border-radius: 50px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(212,168,67,0.4);
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.2);
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(212,168,67,0.5); }
+.btn-primary:hover::after { transform: translateX(100%); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--cream);
+  border: 2px solid rgba(253,246,236,0.4);
+  padding: 16px 36px;
+  border-radius: 50px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.btn-secondary:hover { background: rgba(253,246,236,0.1); border-color: var(--gold); color: var(--gold); transform: translateY(-3px); }
+
+.hero-stats {
+  position: absolute;
+  right: 60px;
+  bottom: 80px;
+  z-index: 2;
+  display: flex;
+  gap: 30px;
+}
+.stat-item {
+  text-align: center;
+  animation: statsFadeIn 1.5s ease forwards;
+  opacity: 0;
+}
+.stat-item:nth-child(2) { animation-delay: 0.2s; }
+.stat-item:nth-child(3) { animation-delay: 0.4s; }
+@keyframes statsFadeIn { to { opacity: 1; } }
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--gold);
+  display: block;
+}
+.stat-label {
+  font-size: 0.65rem;
+  color: rgba(253,246,236,0.7);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(253,246,236,0.6);
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine { 0%,100%{transform:scaleY(0);transform-origin:top} 50%{transform:scaleY(1);transform-origin:top} }
+
+/* ===== SECTION STYLES ===== */
+section { padding: 100px 60px; }
+
+.section-header {
+  text-align: center;
+  margin-bottom: 70px;
+}
+.section-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--brown-light);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--brown-dark);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+.section-title em { color: var(--brown-light); font-style: italic; }
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.divider-line { width: 60px; height: 1px; background: var(--gold); }
+.divider-icon { color: var(--gold); font-size: 1.2rem; }
+.section-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  color: var(--text-mid);
+  margin-top: 16px;
+  font-style: italic;
+}
+
+/* ===== 3D PRODUCT CARDS ===== */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+  perspective: 1000px;
+}
+
+.product-card {
+  background: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(59,31,10,0.1);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  transform-style: preserve-3d;
+  position: relative;
+  cursor: pointer;
+}
+.product-card:hover {
+  transform: translateY(-12px) rotateX(3deg) rotateY(-3deg);
+  box-shadow: 0 30px 70px rgba(59,31,10,0.2), 0 0 0 1px rgba(212,168,67,0.2);
+}
+
+.product-img-wrapper {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+.product-img-wrapper img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.product-card:hover .product-img-wrapper img { transform: scale(1.1); }
+
+.product-badge {
+  position: absolute;
+  top: 14px; left: 14px;
+  background: var(--gradient-gold);
+  color: var(--brown-dark);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 20px;
+  z-index: 1;
+}
+.product-badge.new { background: linear-gradient(135deg, #e91e63, #f06292); color: white; }
+.product-badge.hot { background: linear-gradient(135deg, #ff5722, #ff8a65); color: white; }
+
+.product-wishlist {
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.9);
+  border: none;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  z-index: 1;
+}
+.product-wishlist:hover { background: var(--pink); transform: scale(1.2); }
+.product-wishlist.active { color: #e53935; background: #ffe4e4; }
+
+.product-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(59,31,10,0.9) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+  gap: 10px;
+}
+.product-card:hover .product-overlay { opacity: 1; }
+.quick-view-btn {
+  flex: 1;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white;
+  padding: 8px;
+  border-radius: 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s;
+}
+.quick-view-btn:hover { background: rgba(255,255,255,0.3); }
+
+.product-body { padding: 20px; }
+.product-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--brown-dark);
+  margin-bottom: 6px;
+}
+.product-weight {
+  font-size: 0.72rem;
+  color: var(--text-mid);
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+.product-stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 10px; }
+.product-stars span { color: var(--text-mid); font-size: 0.7rem; margin-left: 5px; }
+
+.product-ingredients {
+  background: var(--cream);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.ingredients-title {
+  font-size: 0.63rem;
+  font-weight: 700;
+  color: var(--brown-mid);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.ingredients-text {
+  font-size: 0.72rem;
+  color: var(--text-mid);
+  line-height: 1.5;
+}
+
+.product-nutrition {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.nutrition-item {
+  flex: 1;
+  text-align: center;
+  background: var(--cream);
+  border-radius: 10px;
+  padding: 8px 4px;
+}
+.nutrition-value {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--brown-mid);
+}
+.nutrition-label {
+  font-size: 0.6rem;
+  color: var(--text-mid);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+.product-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--brown-mid);
+}
+.product-price sup { font-size: 0.8rem; vertical-align: super; }
+
+.add-cart-btn {
+  background: var(--gradient-gold);
+  border: none;
+  border-radius: 12px;
+  padding: 10px 18px;
+  color: var(--brown-dark);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(212,168,67,0.3);
+}
+.add-cart-btn:hover { transform: scale(1.05); box-shadow: 0 8px 25px rgba(212,168,67,0.5); }
+.add-cart-btn.added {
+  background: linear-gradient(135deg, #4caf50, #81c784);
+  animation: addedPop 0.4s ease;
+}
+@keyframes addedPop { 0%{transform:scale(1)} 50%{transform:scale(1.15)} 100%{transform:scale(1)} }
+
+/* ===== FEATURES SECTION ===== */
+.features-section { background: var(--brown-dark); }
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+  text-align: center;
+}
+.feature-item {
+  animation: featureFloat 3s ease-in-out infinite;
+}
+.feature-item:nth-child(2) { animation-delay: 0.5s; }
+.feature-item:nth-child(3) { animation-delay: 1s; }
+.feature-item:nth-child(4) { animation-delay: 1.5s; }
+@keyframes featureFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.feature-icon {
+  width: 70px; height: 70px;
+  background: rgba(212,168,67,0.15);
+  border: 1px solid rgba(212,168,67,0.3);
+  border-radius: 20px;
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  transition: all 0.3s;
+}
+.feature-item:hover .feature-icon {
+  background: var(--gradient-gold);
+  transform: rotate(10deg) scale(1.1);
+}
+.feature-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: var(--gold-light);
+  margin-bottom: 8px;
+}
+.feature-desc { font-size: 0.78rem; color: rgba(253,246,236,0.6); line-height: 1.6; }
+
+/* ===== ABOUT SECTION (HOMEPAGE PREVIEW) ===== */
+.about-preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.about-img-stack {
+  position: relative;
+  height: 500px;
+}
+.about-img-main {
+  position: absolute;
+  width: 75%;
+  height: 85%;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: var(--shadow-warm);
+  transition: transform 0.4s;
+}
+.about-img-main:hover { transform: scale(1.02); }
+.about-img-secondary {
+  position: absolute;
+  right: 0; bottom: 0;
+  width: 50%;
+  height: 55%;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: var(--shadow-warm);
+  border: 5px solid var(--cream);
+  transition: transform 0.4s;
+}
+.about-img-secondary:hover { transform: scale(1.03); }
+.about-badge-float {
+  position: absolute;
+  top: 20px; right: 10px;
+  background: var(--gradient-gold);
+  border-radius: 16px;
+  padding: 16px 20px;
+  text-align: center;
+  box-shadow: var(--shadow-gold);
+  animation: badgeFloat 3s ease-in-out infinite;
+}
+@keyframes badgeFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+.badge-number { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--brown-dark); display: block; }
+.badge-label { font-size: 0.65rem; color: var(--brown-mid); letter-spacing: 2px; text-transform: uppercase; font-weight: 600; }
+
+.about-text .section-header { text-align: left; margin-bottom: 30px; }
+.about-text .section-header .section-divider { justify-content: flex-start; }
+.about-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  color: var(--text-mid);
+  line-height: 1.9;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+.about-points { list-style: none; margin-bottom: 30px; }
+.about-points li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: var(--text-mid);
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(212,168,67,0.15);
+}
+.about-points li::before { content: '✦'; color: var(--gold); font-size: 0.7rem; }
+
+/* ===== TESTIMONIALS ===== */
+.testimonials { background: var(--cream-dark); }
+.testimonials-track { display: flex; gap: 30px; overflow-x: auto; padding-bottom: 20px; scroll-snap-type: x mandatory; }
+.testimonials-track::-webkit-scrollbar { height: 4px; }
+.testimonials-track::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+.testimonial-card {
+  min-width: 320px;
+  background: var(--white);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(59,31,10,0.08);
+  scroll-snap-align: start;
+  transition: transform 0.3s;
+}
+.testimonial-card:hover { transform: translateY(-5px); }
+.testimonial-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 14px; }
+.testimonial-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  color: var(--text-mid);
+  font-style: italic;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.testimonial-author { display: flex; align-items: center; gap: 12px; }
+.author-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+}
+.author-name { font-weight: 700; font-size: 0.85rem; color: var(--brown-dark); }
+.author-location { font-size: 0.7rem; color: var(--text-mid); }
+
+/* ===== GIFT HAMPER CARDS ===== */
+.hamper-card {
+  background: var(--white);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 15px 50px rgba(59,31,10,0.1);
+  transition: all 0.4s;
+  transform-style: preserve-3d;
+}
+.hamper-card:hover { transform: translateY(-10px) rotateY(2deg); box-shadow: 0 30px 80px rgba(59,31,10,0.2); }
+.hamper-img { width: 100%; height: 250px; object-fit: cover; transition: transform 0.5s; }
+.hamper-card:hover .hamper-img { transform: scale(1.05); }
+.hamper-body { padding: 24px; }
+.hamper-tag {
+  display: inline-block;
+  background: var(--pink-light);
+  color: #c2185b;
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.hamper-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--brown-dark);
+  margin-bottom: 10px;
+}
+.hamper-items { list-style: none; margin-bottom: 16px; }
+.hamper-items li {
+  font-size: 0.78rem;
+  color: var(--text-mid);
+  padding: 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hamper-items li::before { content: '•'; color: var(--gold); font-size: 1.2rem; line-height: 0; }
+.hamper-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--cream-dark); }
+.hamper-price { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--brown-mid); font-weight: 700; }
+
+/* ===== CONTACT SECTION ===== */
+.contact-section { background: var(--brown-dark); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; align-items: start; }
+.contact-info-item {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+.contact-icon {
+  width: 52px; height: 52px;
+  min-width: 52px;
+  background: rgba(212,168,67,0.15);
+  border: 1px solid rgba(212,168,67,0.3);
+  border-radius: 14px;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+.contact-info-item:hover .contact-icon { background: var(--gradient-gold); transform: rotate(5deg) scale(1.1); }
+.contact-info-label { font-size: 0.65rem; color: rgba(212,168,67,0.7); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+.contact-info-value { color: var(--cream); font-size: 0.9rem; }
+.contact-info-value a { color: var(--gold-light); text-decoration: none; transition: color 0.3s; }
+.contact-info-value a:hover { color: var(--white); }
+
+.contact-form-wrapper {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(212,168,67,0.15);
+  border-radius: 24px;
+  padding: 40px;
+}
+.form-group { margin-bottom: 20px; }
+.form-label { display: block; font-size: 0.72rem; color: rgba(212,168,67,0.8); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; font-weight: 600; }
+.form-control {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(212,168,67,0.2);
+  border-radius: 12px;
+  padding: 14px 18px;
+  color: var(--cream);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.88rem;
+  transition: all 0.3s;
+  outline: none;
+}
+.form-control::placeholder { color: rgba(253,246,236,0.3); }
+.form-control:focus {
+  border-color: var(--gold);
+  background: rgba(212,168,67,0.07);
+  box-shadow: 0 0 0 3px rgba(212,168,67,0.1);
+}
+textarea.form-control { resize: vertical; min-height: 130px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* ===== CART SIDEBAR ===== */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 9990;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+  backdrop-filter: blur(4px);
+}
+.cart-overlay.open { opacity: 1; visibility: visible; }
+
+.cart-sidebar {
+  position: fixed;
+  top: 0; right: 0;
+  width: 400px;
+  max-width: 95vw;
+  height: 100vh;
+  background: var(--cream);
+  z-index: 9991;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -10px 0 60px rgba(59,31,10,0.2);
+}
+.cart-sidebar.open { transform: translateX(0); }
+
+.cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 24px 20px;
+  border-bottom: 1px solid var(--cream-dark);
+  background: var(--white);
+}
+.cart-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--brown-dark);
+}
+.cart-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text-mid);
+  width: 36px; height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s;
+}
+.cart-close:hover { background: var(--cream-dark); color: var(--brown-dark); }
+
+.cart-items { flex: 1; overflow-y: auto; padding: 20px 24px; }
+.cart-item {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--cream-dark);
+  animation: slideIn 0.3s ease;
+}
+@keyframes slideIn { from{transform:translateX(20px);opacity:0} to{transform:translateX(0);opacity:1} }
+.cart-item-img {
+  width: 65px; height: 65px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+.cart-item-info { flex: 1; }
+.cart-item-name { font-weight: 600; font-size: 0.85rem; color: var(--brown-dark); margin-bottom: 4px; }
+.cart-item-price { font-size: 0.8rem; color: var(--brown-light); font-weight: 600; }
+.cart-item-controls { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.qty-btn {
+  width: 26px; height: 26px;
+  border-radius: 8px;
+  border: 1px solid var(--cream-dark);
+  background: var(--white);
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.qty-btn:hover { background: var(--gold); border-color: var(--gold); }
+.qty-num { font-size: 0.85rem; font-weight: 600; color: var(--brown-dark); min-width: 20px; text-align: center; }
+.cart-item-remove {
+  background: none;
+  border: none;
+  color: #e53935;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 4px;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+.cart-item-remove:hover { opacity: 1; }
+
+.cart-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-mid);
+}
+.cart-empty-icon { font-size: 3rem; margin-bottom: 16px; opacity: 0.3; }
+.cart-empty-text { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic; }
+
+.cart-footer { padding: 20px 24px; background: var(--white); border-top: 1px solid var(--cream-dark); }
+.cart-total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.cart-total-label { font-size: 0.8rem; color: var(--text-mid); text-transform: uppercase; letter-spacing: 1px; }
+.cart-total-price { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--brown-dark); font-weight: 700; }
+.checkout-btn {
+  width: 100%;
+  background: var(--gradient-gold);
+  border: none;
+  border-radius: 14px;
+  padding: 16px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--brown-dark);
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 6px 20px rgba(212,168,67,0.3);
+}
+.checkout-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(212,168,67,0.4); }
+
+/* ===== TOAST NOTIFICATION ===== */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--brown-dark);
+  color: var(--cream);
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast-icon { font-size: 1rem; }
+
+/* ===== MODAL (Quick View) ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 9995;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+  backdrop-filter: blur(8px);
+}
+.modal-overlay.open { opacity: 1; visibility: visible; }
+.modal-box {
+  background: var(--white);
+  border-radius: 24px;
+  max-width: 700px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: scale(0.9);
+  transition: transform 0.3s;
+  overflow: hidden;
+}
+.modal-overlay.open .modal-box { transform: scale(1); }
+.modal-img { width: 100%; height: 320px; object-fit: cover; }
+.modal-body { padding: 30px; }
+.modal-title { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--brown-dark); margin-bottom: 8px; }
+.modal-weight { color: var(--text-mid); font-size: 0.8rem; margin-bottom: 16px; }
+.modal-price { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--brown-mid); font-weight: 700; margin-bottom: 20px; }
+.modal-close { position: absolute; top: 16px; right: 16px; background: white; border: none; border-radius: 50%; width: 36px; height: 36px; font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+
+/* ===== FOOTER ===== */
+
+        /* =============== FOOTER STYLES =============== */
+        /* Using the EXACT background from your image description (dark rich footer) */
+        /* ===== FOOTER ===== */
+
+.footer{
+    background:#0f0c0a;
+    color:#e9e2d9;
+    border-top:3px solid var(--gold);
+}
+
+.footer-container{
+    max-width:1280px;
+    margin:auto;
+    padding:70px 40px 30px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:40px;
+}
+
+.footer-section h2{
+    font-family:'Playfair Display',serif;
+    color:#f7e2c5;
+    font-size:1.8rem;
+    margin-bottom:15px;
+}
+
+.footer-section h3{
+    font-family:'Playfair Display',serif;
+    color:var(--gold-light);
+    font-size:1.3rem;
+    margin-bottom:20px;
+    position:relative;
+    display:inline-block;
+}
+
+.footer-section h3::after{
+    content:'';
+    width:40px;
+    height:2px;
+    background:var(--gold);
+    display:block;
+    margin-top:8px;
+}
+
+.footer-section p,
+.footer-section address{
+    color:#cfc6bb;
+    line-height:1.8;
+    font-size:.9rem;
+}
+
+.footer-section ul{
+    list-style:none;
+}
+
+.footer-section ul li{
+    margin-bottom:12px;
+}
+
+.footer-section ul li a{
+    color:#dfd4c8;
+    text-decoration:none;
+    transition:.3s;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+}
+
+.footer-section ul li a:hover{
+    color:var(--gold-light);
+    transform:translateX(5px);
+}
+
+.footer-section a{
+    color:#dfd4c8;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.footer-section a:hover{
+    color:var(--gold-light);
+}
+
+/* SOCIAL ICONS */
+
+.social-icons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:15px;
+}
+
+.social-icons a{
+    width:50px;
+    height:50px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:50%;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(230,180,120,.2);
+    color:#e6b47a;
+    font-size:22px;
+    transition:.3s;
+}
+
+.social-icons a:hover{
+    background:var(--gradient-gold);
+    color:var(--brown-dark);
+    transform:translateY(-5px) scale(1.1);
+    box-shadow:0 8px 25px rgba(212,168,67,.4);
+}
+
+.footer-bottom{
+    border-top:1px solid rgba(255,255,255,.08);
+    text-align:center;
+    padding:25px;
+    color:#a39381;
+    font-size:.85rem;
+    margin-top:20px;
+}
+
+@media(max-width:768px){
+
+    .footer-container{
+        grid-template-columns:1fr;
+        text-align:center;
+        padding:50px 25px;
+    }
+
+    .footer-section h3::after{
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    .footer-section ul li a{
+        justify-content:center;
+    }
+
+    .social-icons{
+        justify-content:center;
+    }
+}
+        /* responsive adjustments */
+        @media (max-width: 780px) {
+            .footer-container {
+                gap: 2rem;
+                padding: 2rem 1.5rem;
+            }
+            .footer-section h2 {
+                font-size: 1.4rem;
+            }
+            .social-links a {
+                min-width: 130px;
+                padding: 0.45rem 0.9rem;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer-section h3:after {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .footer-section ul li a {
+                justify-content: center;
+            }
+            .social-links a {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .footer-section p {
+                text-align: center;
+            }
+        }
+
+        /* extra touch: address line breaks */
+        .footer-section address {
+            font-style: normal;
+            line-height: 1.6;
+            color: #cfc6bb;
+            font-size: 0.9rem;
+        }
+
+/* ===== PARALLAX & SCROLL ANIMATIONS ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+/* ===== PAGE TRANSITION ===== */
+.page-transition {
+  position: fixed;
+  inset: 0;
+  background: var(--brown-dark);
+  z-index: 99990;
+  transform: translateY(100%);
+  pointer-events: none;
+}
+
+/* ===== FLOATING ELEMENTS ===== */
+.floating-shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  animation: shapeFloat 8s ease-in-out infinite;
+  opacity: 0.15;
+}
+.shape-1 { width: 300px; height: 300px; background: var(--gold); top: 20%; right: 10%; animation-delay: 0s; }
+.shape-2 { width: 200px; height: 200px; background: var(--pink); top: 60%; left: 5%; animation-delay: 2s; }
+.shape-3 { width: 150px; height: 150px; background: var(--brown-light); bottom: 10%; right: 30%; animation-delay: 4s; }
+@keyframes shapeFloat { 0%,100%{transform:translate(0,0)} 33%{transform:translate(20px,-20px)} 66%{transform:translate(-15px,15px)} }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .about-preview { grid-template-columns: 1fr; }
+  .about-img-stack { height: 400px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  section { padding: 70px 24px; }
+  .navbar { padding: 0 24px; }
+  .hero-content { padding: 0 24px; }
+  .hero-stats { right: 24px; bottom: 60px; flex-direction: column; gap: 12px; }
+  .hero-stats .stat-item { display: flex; gap: 10px; align-items: center; }
+  .nav-links { display: none; flex-direction: column; position: fixed; top: 75px; left: 0; right: 0; background: rgba(59,31,10,0.98); padding: 20px; gap: 4px; }
+  .nav-links.open { display: flex; }
+  .hamburger { display: flex; }
+  .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+  .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero-title { font-size: 2.5rem; }
+}
+.hamper-card{
+  width:100%;
+  border-radius:15px;
+  overflow:hidden;
+}
+
+.hamper-img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+
+.hamper-body{
+  padding:15px;
+}
+.popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.popup-content{
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.popup-content h3{
+    margin-bottom:20px;
+}
+
+.popup-content button{
+    margin:10px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    background:#d4a437;
+    color:#fff;
+    font-weight:bold;
+}
+  
+
+       /* simple container just for the button */
+      
+        /* VIEW ALL PRODUCTS button */
+        .view-products-btn {
+            background: #c57f3e;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: white;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 14px rgba(197, 127, 62, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .view-products-btn:hover {
+            background: #a5632f;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(165, 99, 47, 0.3);
+        }
+
+        .view-products-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* MODAL (choice popup) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(3px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            max-width: 440px;
+            width: 90%;
+            border-radius: 32px;
+            text-align: center;
+            padding: 2rem 1.8rem;
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.3);
+            animation: fadeSlideUp 0.2s ease;
+            border: 1px solid #f0dfce;
+        }
+
+        .modal-card h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #2c241a;
+        }
+
+        .modal-card p {
+            color: #6f543a;
+            margin-bottom: 1.8rem;
+            font-size: 0.95rem;
+        }
+
+        .choice-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .choice-btn {
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+
+        .choice-btn.bakery {
+            background: #d48f3b;
+            color: white;
+        }
+
+        .choice-btn.bakery:hover {
+            background: #b8732a;
+            transform: scale(1.02);
+        }
+
+        .choice-btn.sweets {
+            background: #b5653b;
+            color: white;
+        }
+
+        .choice-btn.sweets:hover {
+            background: #964b2a;
+            transform: scale(1.02);
+        }
+
+        .choice-btn.cancel {
+            background: #e2dcd2;
+            color: #4a3b2c;
+        }
+
+        .choice-btn.cancel:hover {
+            background: #ccc3b6;
+        }
+
+        .close-icon {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #aa8b6e;
+            float: right;
+            margin-top: -0.6rem;
+            margin-right: -0.6rem;
+            transition: 0.2s;
+        }
+
+        .close-icon:hover {
+            color: #c57f3e;
+        }
+
+        /* instruction note for customization */
+        .custom-note {
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: #a77b48;
+            background: #fef0e3;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            display: inline-block;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .choice-buttons {
+                flex-direction: column;
+            }
+            .choice-btn {
+                justify-content: center;
+            }
+            .modal-card h3 {
+                font-size: 1.5rem;
+            }
+        }
+        /* ===== VIEW ALL PRODUCTS BUTTON ===== */
+.container {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.view-products-btn {
+    background: linear-gradient(135deg, #d4a843, #f0c97a, #d4a843);
+    border: none;
+    padding: 18px 40px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-family: 'Montserrat', 'Arial', sans-serif;
+    color: #3b1f0a;
+    border-radius: 60px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(212, 168, 67, 0.4);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: 1px;
+}
+
+.view-products-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(212, 168, 67, 0.5);
+}
+
+.view-products-btn:active {
+    transform: translateY(0px);
+}
+
+/* ===== CHOICE MODAL (POPUP) ===== */
+.choice-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 99999;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.choice-modal-overlay.active {
+    display: flex;
+}
+
+.choice-modal-card {
+    background: #ffffff;
+    max-width: 440px;
+    width: 90%;
+    border-radius: 32px;
+    text-align: center;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 25px 40px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.3s ease;
+    border: 1px solid #f0dfce;
+    position: relative;
+}
+
+.choice-modal-card h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #2c241a;
+    font-family: 'Playfair Display', 'Georgia', serif;
+}
+
+.choice-modal-card p {
+    color: #6f543a;
+    margin-bottom: 1.8rem;
+    font-size: 0.95rem;
+    font-family: 'Montserrat', 'Arial', sans-serif;
+    line-height: 1.6;
+}
+
+/* Close button */
+.choice-close-icon {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #aa8b6e;
+    transition: 0.3s;
+    padding: 0 4px;
+}
+
+.choice-close-icon:hover {
+    color: #c57f3e;
+    transform: rotate(90deg);
+}
+
+/* Choice buttons */
+.choice-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.choice-btn {
+    padding: 0.75rem 1.8rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Montserrat', 'Arial', sans-serif;
+}
+
+.choice-btn.bakery {
+    background: #d48f3b;
+    color: white;
+}
+
+.choice-btn.bakery:hover {
+    background: #b8732a;
+    transform: scale(1.05);
+}
+
+.choice-btn.sweets {
+    background: #b5653b;
+    color: white;
+}
+
+.choice-btn.sweets:hover {
+    background: #964b2a;
+    transform: scale(1.05);
+}
+
+.choice-btn.cancel {
+    background: #e2dcd2;
+    color: #4a3b2c;
+}
+
+.choice-btn.cancel:hover {
+    background: #ccc3b6;
+    transform: scale(1.05);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 500px) {
+    .choice-modal-card {
+        padding: 2rem 1.5rem;
+        width: 95%;
+    }
+
+    .choice-modal-card h3 {
+        font-size: 1.5rem;
+    }
+
+    .choice-buttons {
+        flex-direction: column;
+    }
+
+    .choice-btn {
+        justify-content: center;
+        padding: 0.85rem 1.5rem;
+    }
+
+    .view-products-btn {
+        padding: 14px 28px;
+        font-size: 1rem;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .container {
+        padding: 20px 15px;
+    }
+}
+
+@media (min-width: 501px) and (max-width: 768px) {
+    .choice-modal-card {
+        max-width: 380px;
+    }
+}
+    .search-container {
+      max-width: 600px;
+      margin: 0 auto 50px;
+      position: relative;
+    }
+    .search-container input {
+      width: 100%;
+      padding: 16px 24px;
+      padding-right: 60px;
+      border: 2px solid var(--cream-dark);
+      border-radius: 50px;
+      font-size: 1rem;
+      font-family: 'Montserrat', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      transition: all 0.3s ease;
+      outline: none;
+      box-shadow: 0 4px 15px rgba(59,31,10,0.06);
+    }
+    .search-container input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 4px 25px rgba(212,168,67,0.2);
+    }
+    .search-container input::placeholder {
+      color: var(--text-mid);
+      opacity: 0.6;
+    }
+    .search-container .search-icon {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      font-size: 1.2rem;
+      pointer-events: none;
+    }
+    .search-container .clear-btn {
+      position: absolute;
+      right: 55px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-mid);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: none;
+      padding: 4px 8px;
+      transition: color 0.3s;
+    }
+    .search-container .clear-btn:hover {
+      color: var(--brown-dark);
+    }
+    .search-container .clear-btn.visible {
+      display: block;
+    }
+    .no-results {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-mid);
+      display: none;
+      width: 100%;
+    }
+    .no-results i {
+      font-size: 3rem;
+      color: var(--gold);
+      opacity: 0.4;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .no-results h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--brown-dark);
+      margin-bottom: 8px;
+    }
+    .no-results p {
+      font-size: 0.95rem;
+    }
+
+    /* ===== PRODUCT CARD OVERRIDES ===== */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    .product-card {
+      transition: all 0.3s ease;
+    }
+    .product-card.hidden {
+      display: none;
+    }
+    .product-card .product-img-wrapper {
+      height: 220px;
+    }
+    .product-card .product-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ===== PAYMENT MODAL STYLES ===== */
+    .payment-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(6px);
+      z-index: 99999;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .payment-overlay.active {
+      display: flex;
+    }
+
+    .payment-modal {
+      background: #fff;
+      max-width: 480px;
+      width: 100%;
+      border-radius: 32px;
+      padding: 2.5rem 2rem 2rem;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+      animation: fadeSlideUp 0.3s ease;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .payment-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: #aa8b6e;
+      transition: 0.2s;
+      padding: 4px 8px;
+      line-height: 1;
+    }
+
+    .payment-close:hover {
+      color: #c57f3e;
+      transform: rotate(90deg);
+    }
+
+    .payment-modal h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.8rem;
+      color: var(--brown-dark);
+      margin-bottom: 8px;
+    }
+
+    .payment-modal .sub {
+      color: var(--text-mid);
+      font-size: 0.9rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .payment-modal .total-amount {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--brown-mid);
+      margin-bottom: 1.5rem;
+      text-align: center;
+      padding: 12px;
+      background: var(--cream);
+      border-radius: 12px;
+      border: 2px dashed var(--gold);
+    }
+
+    .payment-option {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 2px solid #eee;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: #faf8f6;
+    }
+
+    .payment-option:hover {
+      border-color: var(--gold);
+      background: #fdf6ec;
+    }
+
+    .payment-option.selected {
+      border-color: var(--gold);
+      background: #fdf6ec;
+    }
+
+    .payment-option .icon {
+      font-size: 1.8rem;
+      width: 44px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .payment-option .info {
+      flex: 1;
+    }
+
+    .payment-option .info .title {
+      font-weight: 600;
+      color: var(--brown-dark);
+      font-size: 1rem;
+    }
+
+    .payment-option .info .desc {
+      font-size: 0.75rem;
+      color: var(--text-mid);
+    }
+
+    .payment-option .radio {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .payment-option.selected .radio {
+      border-color: var(--gold);
+      background: var(--gold);
+    }
+
+    .payment-option.selected .radio::after {
+      content: '✓';
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .pay-btn {
+      width: 100%;
+      background: var(--gradient-gold);
+      border: none;
+      border-radius: 50px;
+      padding: 16px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--brown-dark);
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 16px;
+      box-shadow: 0 6px 20px rgba(212, 168, 67, 0.3);
+      font-family: 'Segoe UI', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    .pay-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(212, 168, 67, 0.4);
+    }
+
+    .pay-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .payment-success {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .payment-success .check {
+      font-size: 4rem;
+      color: #4caf50;
+      margin-bottom: 12px;
+    }
+
+    .payment-success h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      color: var(--brown-dark);
+    }
+
+    .payment-success p {
+      color: var(--text-mid);
+      margin-top: 6px;
+    }
+
+    .payment-success .pay-btn {
+      margin-top: 20px;
+      background: #4caf50;
+      color: white;
+      box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+    }
+
+    .payment-success .pay-btn:hover {
+      box-shadow: 0 12px 30px rgba(76, 175, 80, 0.4);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 520px) {
+      .payment-modal {
+        padding: 2rem 1.2rem 1.5rem;
+      }
+
+      .payment-modal h3 {
+        font-size: 1.4rem;
+      }
+
+      .payment-option {
+        padding: 12px 14px;
+      }
+
+      .payment-option .icon {
+        font-size: 1.4rem;
+        width: 36px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .search-container {
+        padding: 0 16px;
+      }
+      .search-container input {
+        padding: 14px 20px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+<div id="loader">
+  <div class="loader-logo">🥖 Bakery</div>
+  <div class="loader-bar"><div class="loader-progress"></div></div>
+</div>
+<div class="cart-overlay"></div>
+<div class="cart-sidebar">
+  <div class="cart-header"><span class="cart-title">🛒 Your Cart</span><button class="cart-close">✕</button></div>
+  <div class="cart-items"></div>
+  <div class="cart-footer" style="display:none">
+    <div class="cart-total-row"><span class="cart-total-label">Total</span><span class="cart-total-price">$0.00</span></div>
+    <button class="checkout-btn" id="checkoutBtn">Checkout Now ✦</button>
+  </div>
+</div>
+
+<!-- ===== PAYMENT MODAL ===== -->
+<div class="payment-overlay" id="paymentModal">
+  <div class="payment-modal">
+    <button class="payment-close" id="paymentClose">✕</button>
+    <div id="paymentContent">
+      <h3>💳 Payment</h3>
+      <p class="sub">Choose your preferred payment method</p>
+      <div class="total-amount" id="paymentTotal">$0.00</div>
+      
+      <div class="payment-option selected" data-method="card">
+        <div class="icon">💳</div>
+        <div class="info">
+          <div class="title">Credit / Debit Card</div>
+          <div class="desc">Visa, Mastercard, Amex</div>
+        </div>
+        <div class="radio"></div>
+      </div>
+      
+      <div class="payment-option" data-method="paypal">
+        <div class="icon">🅿️</div>
+        <div class="info">
+          <div class="title">PayPal</div>
+          <div class="desc">Pay with your PayPal account</div>
+        </div>
+        <div class="radio"></div>
+      </div>
+      
+        
+      
+      <div class="payment-option" data-method="google">
+        <div class="icon">💸</div>
+        <div class="info">
+          <div class="title">EasyPaisa</div>
+          <div class="desc">Pay with Google Pay</div>
+        </div>
+        <div class="radio"></div>
+      </div>
+      
+      <button class="pay-btn" id="payNowBtn">Pay Now ✦</button>
+    </div>
+    <div class="payment-success" id="paymentSuccess">
+      <div class="check">✅</div>
+      <h4>Payment Successful!</h4>
+      <p>Thank you for your order. You will receive a confirmation email shortly.</p>
+      <button class="pay-btn" id="successCloseBtn">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" style="position:relative">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <img class="modal-img" src="" alt="">
+    <div class="modal-body">
+      <div class="modal-title"></div>
+      <div class="modal-weight"></div>
+      <div class="modal-price"></div>
+      <p style="font-size:0.82rem;color:#5c3d2e;margin-bottom:8px"><strong>Ingredients:</strong> <span class="modal-ingredients"></span></p>
+      <p style="font-size:0.82rem;color:#5c3d2e;margin-bottom:24px"><strong>Nutrition:</strong> <span class="modal-nutrition"></span></p>
+      <button class="add-cart-btn btn-primary" style="width:100%;justify-content:center">🛒 Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">🎂</div>
+    <div class="nav-logo-text">London Bakers<span>& Sweets</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about .html">About</a></li>
+    <li><a href="sweet.html">Sweets</a></li>
+    <li><a href="bakery.html">Bakery</a></li>
+    <li><a href="hamper.html">Gift Hampers</a></li>
+    <li><a href="contact .html">Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="nav-cart">🛒<span class="cart-count" style="display:none">0</span></button>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section style="min-height:50vh;background:linear-gradient(135deg,#3b1f0a 0%,#7b3f1e 60%,#c47d3e 100%);display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding-top:75px">
+  <div style="position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1600&q=80');background-size:cover;background-position:center;opacity:0.15"></div>
+  <div style="position:relative;z-index:2;padding:60px 24px">
+    <div class="hero-badge" style="margin:0 auto 20px">🥖 Freshly Baked Daily</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,4.5rem);color:white;font-weight:900;line-height:1.1;margin-bottom:16px">Our <span style="color:var(--gold);font-style:italic">Bakery</span> Selection</h1>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:rgba(253,246,236,0.8);font-style:italic">Artisan breads, pastries, and savory treats — baked fresh every morning</p>
+  </div>
+</section>
+
+<!-- BAKERY PRODUCTS -->
+<section style="background:var(--cream)">
+  <div class="section-header reveal">
+    <div class="section-tag">✦ Handcrafted Daily</div>
+    <h2 class="section-title">Fresh <em>Bakery</em></h2>
+    <div class="section-divider"><div class="divider-line"></div><div class="divider-icon">🥖</div><div class="divider-line"></div></div>
+  </div>
+
+  <!-- SEARCH BAR -->
+  <div class="search-container reveal">
+    <input type="text" id="searchInput" placeholder="🔍 Search bakery items... (e.g. bread, croissant, samosa)">
+    <span class="search-icon"><i class="fas fa-search"></i></span>
+    <button class="clear-btn" id="clearBtn" onclick="clearSearch()">✕</button>
+  </div>
+
+  <!-- PRODUCTS GRID -->
+  <div class="products-grid" id="productsGrid">
+
+    <!-- Product 1: Sourdough Bread -->
+    <div class="product-card reveal" data-name="Sourdough Bread">
+      <div class="product-img-wrapper">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJzW_HZZV_P82D-9pXGxP7QheQ4kUYB04byQ&s" alt="Sourdough Bread">
+        <span class="product-badge hot">🔥 Best Seller</span>
+        <button class="product-wishlist" data-id="b1">♡</button>
+        <div class="product-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Sourdough Bread</div>
+        <div class="product-weight">⚖ 800g</div>
+        <div class="product-stars">★★★★★ <span>(245 reviews)</span></div>
+        <div class="product-ingredients"><div class="ingredients-title">Ingredients</div><div class="ingredients-text">Flour, Water, Salt, Natural Starter</div></div>
+        <div class="product-nutrition">
+          <div class="nutrition-item"><span class="nutrition-value">180</span><span class="nutrition-label">Calories</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">2g</span><span class="nutrition-label">Fat</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">6g</span><span class="nutrition-label">Protein</span></div>
+        </div>
+        <div class="product-footer">
+          <div class="product-price"><sup>$</sup>12</div>
+          <button class="add-cart-btn" data-id="b1" data-name="Sourdough Bread" data-price="12" data-img="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJzW_HZZV_P82D-9pXGxP7QheQ4kUYB04byQ&s">🛒 Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 2: White Sandwich Bread -->
+    <div class="product-card reveal" data-name="White Sandwich Bread">
+      <div class="product-img-wrapper">
+        <img src="https://www.biggerbolderbaking.com/wp-content/uploads/2020/06/Perfect-Homemade-White-Bread1.jpeg" alt="White Sandwich Bread">
+        <span class="product-badge new">✨ Fresh Daily</span>
+        <button class="product-wishlist" data-id="b2">♡</button>
+        <div class="product-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">White Sandwich Bread</div>
+        <div class="product-weight">⚖ 700g</div>
+        <div class="product-stars">★★★★★ <span>(189 reviews)</span></div>
+        <div class="product-ingredients"><div class="ingredients-title">Ingredients</div><div class="ingredients-text">Flour, Yeast, Milk, Butter</div></div>
+        <div class="product-nutrition">
+          <div class="nutrition-item"><span class="nutrition-value">160</span><span class="nutrition-label">Calories</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">3g</span><span class="nutrition-label">Fat</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">5g</span><span class="nutrition-label">Protein</span></div>
+        </div>
+        <div class="product-footer">
+          <div class="product-price"><sup>$</sup>8</div>
+          <button class="add-cart-btn" data-id="b2" data-name="White Sandwich Bread" data-price="8" data-img="https://www.biggerbolderbaking.com/wp-content/uploads/2020/06/Perfect-Homemade-White-Bread1.jpeg">🛒 Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 3: Whole Wheat Bread -->
+    <div class="product-card reveal" data-name="Whole Wheat Bread">
+      <div class="product-img-wrapper">
+        <img src="https://www.chainbaker.com/wp-content/uploads/2022/02/IMG_2362.jpg" alt="Whole Wheat Bread">
+        <span class="product-badge" style="background:linear-gradient(135deg,#2e7d32,#66bb6a);color:white">🌿 Healthy</span>
+        <button class="product-wishlist" data-id="b3">♡</button>
+        <div class="product-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Whole Wheat Bread</div>
+        <div class="product-weight">⚖ 750g</div>
+        <div class="product-stars">★★★★☆ <span>(156 reviews)</span></div>
+        <div class="product-ingredients"><div class="ingredients-title">Ingredients</div><div class="ingredients-text">Whole Wheat Flour, Yeast, Water, Honey</div></div>
+        <div class="product-nutrition">
+          <div class="nutrition-item"><span class="nutrition-value">170</span><span class="nutrition-label">Calories</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">2.5g</span><span class="nutrition-label">Fat</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">7g</span><span class="nutrition-label">Protein</span></div>
+        </div>
+        <div class="product-footer">
+          <div class="product-price"><sup>$</sup>10</div>
+          <button class="add-cart-btn" data-id="b3" data-name="Whole Wheat Bread" data-price="10" data-img="https://www.chainbaker.com/wp-content/uploads/2022/02/IMG_2362.jpg">🛒 Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 4: Burger Buns -->
+    <div class="product-card reveal" data-name="Burger Buns">
+      <div class="product-img-wrapper">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPUDdzQk7VO4Pza5wdYvZ9b3O7sqLRbs_HJw&s" alt="Burger Buns">
+        <span class="product-badge" style="background:linear-gradient(135deg,#1565c0,#42a5f5);color:white">⭐ Popular</span>
+        <button class="product-wishlist" data-id="b4">♡</button>
+        <div class="product-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Burger Buns</div>
+        <div class="product-weight">⚖ 6 pieces</div>
+        <div class="product-stars">★★★★★ <span>(312 reviews)</span></div>
+        <div class="product-ingredients"><div class="ingredients-title">Ingredients</div><div class="ingredients-text">Flour, Butter, Yeast, Eggs, Sesame Seeds</div></div>
+        <div class="product-nutrition">
+          <div class="nutrition-item"><span class="nutrition-value">190</span><span class="nutrition-label">Calories</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">5g</span><span class="nutrition-label">Fat</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">6g</span><span class="nutrition-label">Protein</span></div>
+        </div>
+        <div class="product-footer">
+          <div class="product-price"><sup>$</sup>7</div>
+          <button class="add-cart-btn" data-id="b4" data-name="Burger Buns" data-price="7" data-img="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPUDdzQk7VO4Pza5wdYvZ9b3O7sqLRbs_HJw&s">🛒 Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 5: Hot Dog Buns -->
+    <div class="product-card reveal" data-name="Hot Dog Buns">
+      <div class="product-img-wrapper">
+        <img src="https://i.pinimg.com/736x/6a/38/b9/6a38b9425294005c84da2987a158e538.jpg" alt="Hot Dog Buns">
+        <span class="product-badge hot">🔥 Best Seller</span>
+        <button class="product-wishlist" data-id="b5">♡</button>
+        <div class="product-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Hot Dog Buns</div>
+        <div class="product-weight">⚖ 6 pieces</div>
+        <div class="product-stars">★★★★★ <span>(278 reviews)</span></div>
+        <div class="product-ingredients"><div class="ingredients-title">Ingredients</div><div class="ingredients-text">Flour, Milk, Butter, Yeast, Sugar</div></div>
+        <div class="product-nutrition">
+          <div class="nutrition-item"><span class="nutrition-value">170</span><span class="nutrition-label">Calories</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">4g</span><span class="nutrition-label">Fat</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">5g</span><span class="nutrition-label">Protein</span></div>
+        </div>
+        <div class="product-footer">
+          <div class="product-price"><sup>$</sup>6</div>
+          <button class="add-cart-btn" data-id="b5" data-name="Hot Dog Buns" data-price="6" data-img="https://i.pinimg.com/736x/6a/38/b9/6a38b9425294005c84da2987a158e538.jpg">🛒 Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 6: Pretzel Bread -->
+    <div class="product-card reveal" data-name="Pretzel Bread">
+      <div class="product-img-wrapper">
+        <img src="https://tarasmulticulturaltable.com/wp-content/uploads/2013/09/Pretzel-Bread-3-of-4.jpg" alt="Pretzel Bread">
+        <span class="product-badge" style="background:linear-gradient(135deg,#4a148c,#ab47bc);color:white">🏆 Premium</span>
+        <button class="product-wishlist" data-id="b6">♡</button>
+        <div class="product-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Pretzel Bread</div>
+        <div class="product-weight">⚖ 600g</div>
+        <div class="product-stars">★★★★★ <span>(198 reviews)</span></div>
+        <div class="product-ingredients"><div class="ingredients-title">Ingredients</div><div class="ingredients-text">Flour, Salt, Yeast, Butter, Baking Soda</div></div>
+        <div class="product-nutrition">
+          <div class="nutrition-item"><span class="nutrition-value">200</span><span class="nutrition-label">Calories</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">6g</span><span class="nutrition-label">Fat</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">7g</span><span class="nutrition-label">Protein</span></div>
+        </div>
+        <div class="product-footer">
+          <div class="product-price"><sup>$</sup>11</div>
+          <button class="add-cart-btn" data-id="b6" data-name="Pretzel Bread" data-price="11" data-img="https://tarasmulticulturaltable.com/wp-content/uploads/2013/09/Pretzel-Bread-3-of-4.jpg">🛒 Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 7: Garlic Bread Loaf -->
+    <div class="product-card reveal" data-name="Garlic Bread Loaf">
+      <div class="product-img-wrapper">
+        <img src="https://www.elloras.in/cdn/shop/products/38.jpg?v=1660750017" alt="Garlic Bread Loaf">
+        <span class="product-badge" style="background:linear-gradient(135deg,#c62828,#ef5350);color:white">🔥 Hot Sale</span>
+        <button class="product-wishlist" data-id="b7">♡</button>
+        <div class="product-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Garlic Bread Loaf</div>
+        <div class="product-weight">⚖ 500g</div>
+        <div class="product-stars">★★★★★ <span>(234 reviews)</span></div>
+        <div class="product-ingredients"><div class="ingredients-title">Ingredients</div><div class="ingredients-text">Flour, Garlic, Butter, Parsley, Herbs</div></div>
+        <div class="product-nutrition">
+          <div class="nutrition-item"><span class="nutrition-value">220</span><span class="nutrition-label">Calories</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">10g</span><span class="nutrition-label">Fat</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">5g</span><span class="nutrition-label">Protein</span></div>
+        </div>
+        <div class="product-footer">
+          <div class="product-price"><sup>$</sup>12</div>
+          <button class="add-cart-btn" data-id="b7" data-name="Garlic Bread Loaf" data-price="12" data-img="https://www.elloras.in/cdn/shop/products/38.jpg?v=1660750017">🛒 Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 8: Brown Bread -->
+    <div class="product-card reveal" data-name="Brown Bread">
+      <div class="product-img-wrapper">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbmCicJ4AAFBTbPnHuoxvnFfo4JTC5d3oKPQ&s" alt="Brown Bread">
+        <span class="product-badge" style="background:linear-gradient(135deg,#2e7d32,#66bb6a);color:white">🌿 Organic</span>
+        <button class="product-wishlist" data-id="b8">♡</button>
+        <div class="product-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Brown Bread</div>
+        <div class="product-weight">⚖ 700g</div>
+        <div class="product-stars">★★★★☆ <span>(167 reviews)</span></div>
+        <div class="product-ingredients"><div class="ingredients-title">Ingredients</div><div class="ingredients-text">Wheat Flour, Yeast, Water, Molasses</div></div>
+        <div class="product-nutrition">
+          <div class="nutrition-item"><span class="nutrition-value">175</span><span class="nutrition-label">Calories</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">3g</span><span class="nutrition-label">Fat</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">6g</span><span class="nutrition-label">Protein</span></div>
+        </div>
+        <div class="product-footer">
+          <div class="product-price"><sup>$</sup>9</div>
+          <button class="add-cart-btn" data-id="b8" data-name="Brown Bread" data-price="9" data-img="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbmCicJ4AAFBTbPnHuoxvnFfo4JTC5d3oKPQ&s">🛒 Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 9: Multigrain Bread -->
+    <div class="product-card reveal" data-name="Multigrain Bread">
+      <div class="product-img-wrapper">
+        <img src="https://tastesbetterfromscratch.com/wp-content/uploads/2025/10/Multigrain-Bread25-1.jpg" alt="Multigrain Bread">
+        <span class="product-badge" style="background:linear-gradient(135deg,#f9a825,#ffd54f);color:#3b1f0a">🌾 Healthy</span>
+        <button class="product-wishlist" data-id="b9">♡</button>
+        <div class="product-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Multigrain Bread</div>
+        <div class="product-weight">⚖ 750g</div>
+        <div class="product-stars">★★★★★ <span>(203 reviews)</span></div>
+        <div class="product-ingredients"><div class="ingredients-title">Ingredients</div><div class="ingredients-text">Oats, Wheat, Seeds, Yeast, Honey</div></div>
+        <div class="product-nutrition">
+          <div class="nutrition-item"><span class="nutrition-value">190</span><span class="nutrition-label">Calories</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">4g</span><span class="nutrition-label">Fat</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">8g</span><span class="nutrition-label">Protein</span></div>
+        </div>
+        <div class="product-footer">
+          <div class="product-price"><sup>$</sup>13</div>
+          <button class="add-cart-btn" data-id="b9" data-name="Multigrain Bread" data-price="13" data-img="https://tastesbetterfromscratch.com/wp-content/uploads/2025/10/Multigrain-Bread25-1.jpg">🛒 Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 10: Butter Croissant -->
+    <div class="product-card reveal" data-name="Butter Croissant">
+      <div class="product-img-wrapper">
+        <img src="https://cravingsjournal.com/wp-content/uploads/2023/08/croissants-4.jpg" alt="Butter Croissant">
+        <span class="product-badge" style="background:linear-gradient(135deg,#2e7d32,#66bb6a);color:white">🥐 Premium</span>
+        <button class="product-wishlist" data-id="b10">♡</button>
+        <div class="product-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Butter Croissant</div>
+        <div class="product-weight">⚖ 4 pieces</div>
+        <div class="product-stars">★★★★★ <span>(289 reviews)</span></div>
+        <div class="product-ingredients"><div class="ingredients-title">Ingredients</div><div class="ingredients-text">Flour, Butter, Yeast, Milk, Eggs</div></div>
+        <div class="product-nutrition">
+          <div class="nutrition-item"><span class="nutrition-value">230</span><span class="nutrition-label">Calories</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">14g</span><span class="nutrition-label">Fat</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">5g</span><span class="nutrition-label">Protein</span></div>
+        </div>
+        <div class="product-footer">
+          <div class="product-price"><sup>$</sup>8</div>
+          <button class="add-cart-btn" data-id="b10" data-name="Butter Croissant" data-price="8" data-img="https://cravingsjournal.com/wp-content/uploads/2023/08/croissants-4.jpg">🛒 Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 11: French Baguette -->
+    <div class="product-card reveal" data-name="French Baguette">
+      <div class="product-img-wrapper">
+        <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73" alt="French Baguette">
+        <span class="product-badge" style="background:linear-gradient(135deg,#1565c0,#42a5f5);color:white">⭐ Popular</span>
+        <button class="product-wishlist" data-id="b11">♡</button>
+        <div class="product-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">French Baguette</div>
+        <div class="product-weight">⚖ 400g</div>
+        <div class="product-stars">★★★★★ <span>(256 reviews)</span></div>
+        <div class="product-ingredients"><div class="ingredients-title">Ingredients</div><div class="ingredients-text">Flour, Water, Salt, Yeast</div></div>
+        <div class="product-nutrition">
+          <div class="nutrition-item"><span class="nutrition-value">190</span><span class="nutrition-label">Calories</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">1.5g</span><span class="nutrition-label">Fat</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">6g</span><span class="nutrition-label">Protein</span></div>
+        </div>
+        <div class="product-footer">
+          <div class="product-price"><sup>$</sup>9</div>
+          <button class="add-cart-btn" data-id="b11" data-name="French Baguette" data-price="9" data-img="https://images.unsplash.com/photo-1549931319-a545dcf3bc73">🛒 Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 12: Brownies -->
+    <div class="product-card reveal" data-name="Brownies">
+      <div class="product-img-wrapper">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff" alt="Brownies">
+        <span class="product-badge hot">🔥 Hot Sale</span>
+        <button class="product-wishlist" data-id="b12">♡</button>
+        <div class="product-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Brownies</div>
+        <div class="product-weight">⚖ 6 pieces</div>
+        <div class="product-stars">★★★★★ <span>(345 reviews)</span></div>
+        <div class="product-ingredients"><div class="ingredients-title">Ingredients</div><div class="ingredients-text">Cocoa, Butter, Sugar, Eggs, Walnuts</div></div>
+        <div class="product-nutrition">
+          <div class="nutrition-item"><span class="nutrition-value">260</span><span class="nutrition-label">Calories</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">15g</span><span class="nutrition-label">Fat</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">4g</span><span class="nutrition-label">Protein</span></div>
+        </div>
+        <div class="product-footer">
+          <div class="product-price"><sup>$</sup>12</div>
+          <button class="add-cart-btn" data-id="b12" data-name="Brownies" data-price="12" data-img="https://images.unsplash.com/photo-1509440159596-0249088772ff">🛒 Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 13: Cinnamon Bread -->
+    <div class="product-card reveal" data-name="Cinnamon Bread">
+      <div class="product-img-wrapper">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCqenz-N31z0LAg-7tCof2-melcvsHydd_1w&s" alt="Cinnamon Bread">
+        <span class="product-badge" style="background:linear-gradient(135deg,#4a148c,#ab47bc);color:white">🏆 Premium</span>
+        <button class="product-wishlist" data-id="b13">♡</button>
+        <div class="product-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Cinnamon Bread</div>
+        <div class="product-weight">⚖ 650g</div>
+        <div class="product-stars">★★★★★ <span>(178 reviews)</span></div>
+        <div class="product-ingredients"><div class="ingredients-title">Ingredients</div><div class="ingredients-text">Flour, Cinnamon, Butter, Sugar, Brown Sugar</div></div>
+        <div class="product-nutrition">
+          <div class="nutrition-item"><span class="nutrition-value">210</span><span class="nutrition-label">Calories</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">7g</span><span class="nutrition-label">Fat</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">4g</span><span class="nutrition-label">Protein</span></div>
+        </div>
+        <div class="product-footer">
+          <div class="product-price"><sup>$</sup>16</div>
+          <button class="add-cart-btn" data-id="b13" data-name="Cinnamon Bread" data-price="16" data-img="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCqenz-N31z0LAg-7tCof2-melcvsHydd_1w&s">🛒 Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 14: Aloo Samosa -->
+    <div class="product-card reveal" data-name="Aloo Samosa">
+      <div class="product-img-wrapper">
+        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950" alt="Aloo Samosa">
+        <span class="product-badge" style="background:linear-gradient(135deg,#f9a825,#ffd54f);color:#3b1f0a">⭐ Classic</span>
+        <button class="product-wishlist" data-id="b14">♡</button>
+        <div class="product-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Aloo Samosa</div>
+        <div class="product-weight">⚖ 4 pieces</div>
+        <div class="product-stars">★★★★★ <span>(423 reviews)</span></div>
+        <div class="product-ingredients"><div class="ingredients-title">Ingredients</div><div class="ingredients-text">Potato, Peas, Spices, Flour, Oil</div></div>
+        <div class="product-nutrition">
+          <div class="nutrition-item"><span class="nutrition-value">150</span><span class="nutrition-label">Calories</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">8g</span><span class="nutrition-label">Fat</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">3g</span><span class="nutrition-label">Protein</span></div>
+        </div>
+        <div class="product-footer">
+          <div class="product-price"><sup>$</sup>2</div>
+          <button class="add-cart-btn" data-id="b14" data-name="Aloo Samosa" data-price="2" data-img="https://images.unsplash.com/photo-1601050690597-df0568f70950">🛒 Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 15: Keema Samosa -->
+    <div class="product-card reveal" data-name="Keema Samosa">
+      <div class="product-img-wrapper">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT90eK5EmpeSbJ59Otj8ZkXyaLgp-7awbWflw&s" alt="Keema Samosa">
+        <span class="product-badge" style="background:linear-gradient(135deg,#1565c0,#42a5f5);color:white">⭐ Popular</span>
+        <button class="product-wishlist" data-id="b15">♡</button>
+        <div class="product-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Keema Samosa</div>
+        <div class="product-weight">⚖ 4 pieces</div>
+        <div class="product-stars">★★★★★ <span>(367 reviews)</span></div>
+        <div class="product-ingredients"><div class="ingredients-title">Ingredients</div><div class="ingredients-text">Beef Mince, Spices, Onion, Flour, Oil</div></div>
+        <div class="product-nutrition">
+          <div class="nutrition-item"><span class="nutrition-value">200</span><span class="nutrition-label">Calories</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">12g</span><span class="nutrition-label">Fat</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">8g</span><span class="nutrition-label">Protein</span></div>
+        </div>
+        <div class="product-footer">
+          <div class="product-price"><sup>$</sup>4</div>
+          <button class="add-cart-btn" data-id="b15" data-name="Keema Samosa" data-price="4" data-img="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT90eK5EmpeSbJ59Otj8ZkXyaLgp-7awbWflw&s">🛒 Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 16: Chicken Sandwich -->
+    <div class="product-card reveal" data-name="Chicken Sandwich">
+      <div class="product-img-wrapper">
+        <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af" alt="Chicken Sandwich">
+        <span class="product-badge" style="background:linear-gradient(135deg,#1565c0,#42a5f5);color:white">⭐ Popular</span>
+        <button class="product-wishlist" data-id="b16">♡</button>
+        <div class="product-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Chicken Sandwich</div>
+        <div class="product-weight">⚖ 1 piece</div>
+        <div class="product-stars">★★★★☆ <span>(298 reviews)</span></div>
+        <div class="product-ingredients"><div class="ingredients-title">Ingredients</div><div class="ingredients-text">Chicken, Lettuce, Tomato, Mayo, Bread</div></div>
+        <div class="product-nutrition">
+          <div class="nutrition-item"><span class="nutrition-value">280</span><span class="nutrition-label">Calories</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">10g</span><span class="nutrition-label">Fat</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">18g</span><span class="nutrition-label">Protein</span></div>
+        </div>
+        <div class="product-footer">
+          <div class="product-price"><sup>$</sup>6</div>
+          <button class="add-cart-btn" data-id="b16" data-name="Chicken Sandwich" data-price="6" data-img="https://images.unsplash.com/photo-1528735602780-2552fd46c7af">🛒 Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 17: Club Sandwich -->
+    <div class="product-card reveal" data-name="Club Sandwich">
+      <div class="product-img-wrapper">
+        <img src="https://images.unsplash.com/photo-1539252554453-80ab65ce3586" alt="Club Sandwich">
+        <span class="product-badge" style="background:linear-gradient(135deg,#1565c0,#42a5f5);color:white">⭐ Popular</span>
+        <button class="product-wishlist" data-id="b17">♡</button>
+        <div class="product-overlay"><button class="quick-view-btn">Quick View</button></div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Club Sandwich</div>
+        <div class="product-weight">⚖ 1 piece</div>
+        <div class="product-stars">★★★★★ <span>(267 reviews)</span></div>
+        <div class="product-ingredients"><div class="ingredients-title">Ingredients</div><div class="ingredients-text">Chicken, Egg, Lettuce, Tomato, Bread, Mayo</div></div>
+        <div class="product-nutrition">
+          <div class="nutrition-item"><span class="nutrition-value">320</span><span class="nutrition-label">Calories</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">14g</span><span class="nutrition-label">Fat</span></div>
+          <div class="nutrition-item"><span class="nutrition-value">20g</span><span class="nutrition-label">Protein</span></div>
+        </div>
+        <div class="product-footer">
+          <div class="product-price"><sup>$</sup>8</div>
+          <button class="add-cart-btn" data-id="b17" data-name="Club Sandwich" data-price="8" data-img="https://images.unsplash.com/photo-1539252554453-80ab65ce3586">🛒 Add</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- NO RESULTS MESSAGE -->
+  <div class="no-results" id="noResults">
+    <i class="fas fa-bread-slice"></i>
+    <h3>No items found</h3>
+    <p>Try searching with different keywords like "bread", "croissant", or "samosa"</p>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <h2>London Bakers & Sweets</h2>
+            <p>
+                Bringing sweetness to every celebration with freshly baked cakes,
+                pastries, cookies, traditional sweets, and premium gift hampers.
+                We are dedicated to quality, freshness, and customer satisfaction.
+            </p>
+            <p style="margin-top: 8px; font-style: italic; font-size:0.85rem;">
+                🧁 Artisan bakery & authentic mithai — since 2010.
+            </p>
+        </div>
+
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">🏠 Home</a></li>
+                <li><a href="about .html">📖 About Us</a></li>
+                <li><a href="bakery.html">🥖 Bakery</a></li>
+                <li><a href="sweet.html">🍬 Sweets</a></li>
+                <li><a href="hamper.html">🎁 Gift Hampers</a></li>
+                <li><a href="contact .html">📞 Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>Contact Information</h3>
+            <address>
+                📍 221B Baker Street,<br>
+                London, NW1 6XE,<br>
+                United Kingdom
+            </address>
+            <p style="margin-top: 12px;">
+                📞 <a href="tel:+442079460857">+44 20 7946 0857</a><br>
+                ✉ <a href="mailto:hello@londonbakers.co.uk">hello@londonbakers.co.uk</a>
+            </p>
+            <p style="margin-top: 10px; font-size: 0.85rem;">
+                🕒 Mon–Sat: 7am – 8pm<br>
+                🕒 Sunday: 8am – 5pm
+            </p>
+        </div>
+
+        <div class="footer-section">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+                <a href="https://facebook.com/londonbakersofficial" target="_blank" aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://instagram.com/londonbakers" target="_blank" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://x.com/londonbakers" target="_blank" aria-label="Twitter">
+                    <i class="fab fa-x-twitter"></i>
+                </a>
+                <a href="https://youtube.com/@londonbakers" target="_blank" aria-label="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="https://linkedin.com/company/londonbakers" target="_blank" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://tiktok.com/@londonbakers" target="_blank" aria-label="TikTok">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 London Bakers & Sweets. All Rights Reserved. | Artisan bakery & traditional sweets — handcrafted with love in London.</p>
+    </div>
+</footer>
+
+<script>
+// ===== SINGLE, CLEAN JAVASCRIPT FILE =====
+
+// ===== CUSTOM CURSOR =====
+(function() {
+  const cursor = document.querySelector('.cursor');
+  const cursorFollower = document.querySelector('.cursor-follower');
+  let mouseX = 0, mouseY = 0, followerX = 0, followerY = 0;
+
+  document.addEventListener('mousemove', function(e) {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    if (cursor) {
+      cursor.style.left = mouseX + 'px';
+      cursor.style.top = mouseY + 'px';
+    }
+  });
+
+  function animateFollower() {
+    followerX += (mouseX - followerX) * 0.12;
+    followerY += (mouseY - followerY) * 0.12;
+    if (cursorFollower) {
+      cursorFollower.style.left = followerX + 'px';
+      cursorFollower.style.top = followerY + 'px';
+    }
+    requestAnimationFrame(animateFollower);
+  }
+  animateFollower();
+
+  document.querySelectorAll('a, button, .product-card, .hamper-card').forEach(function(el) {
+    el.addEventListener('mouseenter', function() {
+      if (cursor) { cursor.style.width = '20px'; cursor.style.height = '20px'; }
+      if (cursorFollower) { cursorFollower.style.width = '60px'; cursorFollower.style.height = '60px'; }
+    });
+    el.addEventListener('mouseleave', function() {
+      if (cursor) { cursor.style.width = '12px'; cursor.style.height = '12px'; }
+      if (cursorFollower) { cursorFollower.style.width = '36px'; cursorFollower.style.height = '36px'; }
+    });
+  });
+})();
+
+// ===== LOADER =====
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    var loader = document.getElementById('loader');
+    if (loader) loader.classList.add('hidden');
+  }, 2200);
+});
+
+// ===== NAVBAR SCROLL =====
+(function() {
+  var navbar = document.querySelector('.navbar');
+  window.addEventListener('scroll', function() {
+    if (navbar) {
+      if (window.scrollY > 50) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    }
+  });
+})();
+
+// ===== HAMBURGER MENU =====
+(function() {
+  var hamburger = document.querySelector('.hamburger');
+  var navLinks = document.querySelector('.nav-links');
+  if (hamburger && navLinks) {
+    hamburger.addEventListener('click', function() {
+      navLinks.classList.toggle('open');
+      var spans = hamburger.querySelectorAll('span');
+      if (navLinks.classList.contains('open')) {
+        spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+        spans[1].style.opacity = '0';
+        spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+      } else {
+        spans[0].style.transform = '';
+        spans[1].style.opacity = '';
+        spans[2].style.transform = '';
+      }
+    });
+  }
+})();
+
+// ===== 3D CARD TILT =====
+document.querySelectorAll('.product-card, .hamper-card').forEach(function(card) {
+  card.addEventListener('mousemove', function(e) {
+    var rect = card.getBoundingClientRect();
+    var x = (e.clientX - rect.left) / rect.width - 0.5;
+    var y = (e.clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = 'translateY(-12px) rotateX(' + (-y * 8) + 'deg) rotateY(' + (x * 8) + 'deg)';
+    card.style.boxShadow = (-x * 20) + 'px ' + (-y * 20) + 'px 60px rgba(59,31,10,0.2), 0 30px 70px rgba(59,31,10,0.15)';
+  });
+  card.addEventListener('mouseleave', function() {
+    card.style.transform = '';
+    card.style.boxShadow = '';
+  });
+});
+
+// ===== SCROLL REVEAL =====
+(function() {
+  var reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry, i) {
+      if (entry.isIntersecting) {
+        setTimeout(function() {
+          entry.target.classList.add('visible');
+        }, i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(function(el) { observer.observe(el); });
+})();
+
+// ===== SEARCH FUNCTIONALITY =====
+(function() {
+  var searchInput = document.getElementById('searchInput');
+  var clearBtn = document.getElementById('clearBtn');
+  var products = document.querySelectorAll('.product-card');
+  var noResults = document.getElementById('noResults');
+
+  function filterProducts() {
+    var query = searchInput.value.toLowerCase().trim();
+    var found = false;
+
+    products.forEach(function(product) {
+      var name = product.dataset.name ? product.dataset.name.toLowerCase() : '';
+      var matches = name.includes(query);
+      
+      if (query === '' || matches) {
+        product.classList.remove('hidden');
+        found = true;
+      } else {
+        product.classList.add('hidden');
+      }
+    });
+
+    if (query !== '' && !found) {
+      noResults.style.display = 'block';
+    } else {
+      noResults.style.display = 'none';
+    }
+
+    if (query.length > 0) {
+      clearBtn.classList.add('visible');
+    } else {
+      clearBtn.classList.remove('visible');
+    }
+  }
+
+  searchInput.addEventListener('input', filterProducts);
+
+  window.clearSearch = function() {
+    searchInput.value = '';
+    filterProducts();
+    searchInput.focus();
+  };
+
+  searchInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      filterProducts();
+    }
+  });
+})();
+
+// ===== CART SYSTEM =====
+var cart = JSON.parse(localStorage.getItem('lb_cart') || '[]');
+
+function saveCart() { localStorage.setItem('lb_cart', JSON.stringify(cart)); }
+
+function updateCartCount() {
+  var total = cart.reduce(function(sum, item) { return sum + item.qty; }, 0);
+  document.querySelectorAll('.cart-count').forEach(function(el) {
+    el.textContent = total;
+    el.style.display = total > 0 ? 'flex' : 'none';
+  });
+}
+
+function addToCart(product) {
+  var existing = cart.find(function(i) { return i.id === product.id; });
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ id: product.id, name: product.name, price: product.price, img: product.img, qty: 1 });
+  }
+  saveCart();
+  updateCartCount();
+  renderCart();
+  showToast('🛒 ' + product.name + ' added to cart!');
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(function(i) { return i.id !== id; });
+  saveCart();
+  updateCartCount();
+  renderCart();
+}
+
+function changeQty(id, delta) {
+  var item = cart.find(function(i) { return i.id === id; });
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) removeFromCart(id);
+  else {
+    saveCart();
+    updateCartCount();
+    renderCart();
+  }
+}
+
+function renderCart() {
+  var container = document.querySelector('.cart-items');
+  var footer = document.querySelector('.cart-footer');
+  if (!container) return;
+
+  if (cart.length === 0) {
+    container.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">🧺</div><p class="cart-empty-text">Your cart is empty.<br>Add some delicious items!</p></div>';
+    if (footer) footer.style.display = 'none';
+    return;
+  }
+
+  if (footer) footer.style.display = 'block';
+  var html = '';
+  var total = 0;
+  cart.forEach(function(item) {
+    total += item.price * item.qty;
+    html += '<div class="cart-item">' +
+      '<img src="' + item.img + '" alt="' + item.name + '" class="cart-item-img">' +
+      '<div class="cart-item-info">' +
+        '<div class="cart-item-name">' + item.name + '</div>' +
+        '<div class="cart-item-price">$' + (item.price * item.qty).toFixed(2) + '</div>' +
+        '<div class="cart-item-controls">' +
+          '<button class="qty-btn" onclick="changeQty(\'' + item.id + '\', -1)">−</button>' +
+          '<span class="qty-num">' + item.qty + '</span>' +
+          '<button class="qty-btn" onclick="changeQty(\'' + item.id + '\', 1)">+</button>' +
+          '<button class="cart-item-remove" onclick="removeFromCart(\'' + item.id + '\')">🗑</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  });
+  container.innerHTML = html;
+  var totalEl = document.querySelector('.cart-total-price');
+  if (totalEl) totalEl.textContent = '$' + total.toFixed(2);
+  window.cartTotal = total;
+}
+
+function openCart() {
+  var overlay = document.querySelector('.cart-overlay');
+  var sidebar = document.querySelector('.cart-sidebar');
+  if (overlay) overlay.classList.add('open');
+  if (sidebar) sidebar.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCart() {
+  var overlay = document.querySelector('.cart-overlay');
+  var sidebar = document.querySelector('.cart-sidebar');
+  if (overlay) overlay.classList.remove('open');
+  if (sidebar) sidebar.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('.nav-cart').forEach(function(btn) {
+  btn.addEventListener('click', openCart);
+});
+document.querySelector('.cart-overlay').addEventListener('click', closeCart);
+document.querySelector('.cart-close').addEventListener('click', closeCart);
+
+// ===== ADD TO CART BUTTON HANDLER =====
+document.addEventListener('click', function(e) {
+  var btn = e.target.closest('.add-cart-btn');
+  if (!btn) return;
+  var product = {
+    id: btn.dataset.id || 'p' + Date.now(),
+    name: btn.dataset.name,
+    price: parseFloat(btn.dataset.price),
+    img: btn.dataset.img || 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=100&q=80'
+  };
+  addToCart(product);
+  btn.classList.add('added');
+  var orig = btn.innerHTML;
+  btn.innerHTML = '✓ Added!';
+  setTimeout(function() {
+    btn.classList.remove('added');
+    btn.innerHTML = orig;
+  }, 1800);
+});
+
+// ===== QUICK VIEW MODAL =====
+function openQuickView(data) {
+  var modal = document.getElementById('modalOverlay');
+  if (!modal) return;
+  modal.querySelector('.modal-img').src = data.img;
+  modal.querySelector('.modal-title').textContent = data.name;
+  modal.querySelector('.modal-weight').textContent = data.weight || '';
+  modal.querySelector('.modal-price').textContent = '$' + data.price.toFixed(2);
+  modal.querySelector('.modal-ingredients').textContent = data.ingredients || '';
+  modal.querySelector('.modal-nutrition').textContent = data.nutrition || '';
+  var cartBtn = modal.querySelector('.add-cart-btn');
+  cartBtn.dataset.id = data.id;
+  cartBtn.dataset.name = data.name;
+  cartBtn.dataset.price = data.price;
+  cartBtn.dataset.img = data.img;
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  var modal = document.getElementById('modalOverlay');
+  if (modal) modal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('click', function(e) {
+  var btn = e.target.closest('.quick-view-btn');
+  if (!btn) return;
+  var card = btn.closest('.product-card');
+  if (!card) return;
+  var cartBtn = card.querySelector('.add-cart-btn');
+  openQuickView({
+    id: cartBtn ? cartBtn.dataset.id : 'p',
+    name: cartBtn ? cartBtn.dataset.name : '',
+    price: parseFloat(cartBtn ? cartBtn.dataset.price : 0),
+    img: card.querySelector('.product-img-wrapper img') ? card.querySelector('.product-img-wrapper img').src : '',
+    weight: card.querySelector('.product-weight') ? card.querySelector('.product-weight').textContent : '',
+    ingredients: card.querySelector('.ingredients-text') ? card.querySelector('.ingredients-text').textContent : '',
+    nutrition: card.querySelector('.product-nutrition') ? card.querySelector('.product-nutrition').textContent : ''
+  });
+});
+
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+});
+
+// ===== WISHLIST =====
+var wishlist = JSON.parse(localStorage.getItem('lb_wishlist') || '[]');
+document.addEventListener('click', function(e) {
+  var btn = e.target.closest('.product-wishlist');
+  if (!btn) return;
+  var id = btn.dataset.id;
+  if (wishlist.includes(id)) {
+    wishlist = wishlist.filter(function(i) { return i !== id; });
+    btn.classList.remove('active');
+    btn.textContent = '♡';
+    showToast('💔 Removed from wishlist');
+  } else {
+    wishlist.push(id);
+    btn.classList.add('active');
+    btn.textContent = '♥';
+    showToast('❤️ Added to wishlist!');
+  }
+  localStorage.setItem('lb_wishlist', JSON.stringify(wishlist));
+});
+
+// ===== PAYMENT MODAL =====
+(function() {
+  var paymentModal = document.getElementById('paymentModal');
+  var paymentClose = document.getElementById('paymentClose');
+  var paymentContent = document.getElementById('paymentContent');
+  var paymentSuccess = document.getElementById('paymentSuccess');
+  var payNowBtn = document.getElementById('payNowBtn');
+  var successCloseBtn = document.getElementById('successCloseBtn');
+  var paymentTotal = document.getElementById('paymentTotal');
+  var checkoutBtn = document.getElementById('checkoutBtn');
+
+  function openPaymentModal() {
+    if (cart.length === 0) {
+      showToast('🛒 Your cart is empty!');
+      return;
+    }
+    var total = cart.reduce(function(sum, item) { return sum + item.price * item.qty; }, 0);
+    paymentTotal.textContent = '$' + total.toFixed(2);
+    paymentModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    paymentContent.style.display = 'block';
+    paymentSuccess.style.display = 'none';
+    document.querySelectorAll('.payment-option').forEach(function(opt) {
+      opt.classList.remove('selected');
+    });
+    document.querySelector('.payment-option[data-method="card"]').classList.add('selected');
+    payNowBtn.textContent = 'Pay Now ✦';
+    payNowBtn.disabled = false;
+  }
+
+  function closePaymentModal() {
+    paymentModal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener('click', openPaymentModal);
+  }
+
+  paymentClose.addEventListener('click', closePaymentModal);
+
+  paymentModal.addEventListener('click', function(e) {
+    if (e.target === paymentModal) closePaymentModal();
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && paymentModal.classList.contains('active')) {
+      closePaymentModal();
+    }
+  });
+
+  document.querySelectorAll('.payment-option').forEach(function(opt) {
+    opt.addEventListener('click', function() {
+      document.querySelectorAll('.payment-option').forEach(function(o) {
+        o.classList.remove('selected');
+      });
+      this.classList.add('selected');
+    });
+  });
+
+  payNowBtn.addEventListener('click', function() {
+    var selected = document.querySelector('.payment-option.selected');
+    var method = selected ? selected.dataset.method : 'card';
+
+    this.textContent = '⏳ Processing...';
+    this.disabled = true;
+
+    setTimeout(function() {
+      paymentContent.style.display = 'none';
+      paymentSuccess.style.display = 'block';
+      
+      cart = [];
+      saveCart();
+      updateCartCount();
+      renderCart();
+      closeCart();
+      
+      payNowBtn.textContent = 'Pay Now ✦';
+      payNowBtn.disabled = false;
+      showToast('✅ Payment successful!');
+    }, 1500);
+  });
+
+  successCloseBtn.addEventListener('click', closePaymentModal);
+})();
+
+// ===== TOAST =====
+var toastTimeout;
+function showToast(msg) {
+  var toast = document.querySelector('.toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.className = 'toast';
+    document.body.appendChild(toast);
+  }
+  toast.innerHTML = '<span class="toast-icon">✦</span> ' + msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(function() {
+    toast.classList.remove('show');
+  }, 2800);
+}
+
+// ===== PARALLAX =====
+window.addEventListener('scroll', function() {
+  var scrollY = window.scrollY;
+  var heroBg = document.querySelector('.hero-bg');
+  if (heroBg) heroBg.style.transform = 'scale(1.1) translateY(' + (scrollY * 0.3) + 'px)';
+});
+
+// ===== INIT =====
+updateCartCount();
+renderCart();
+
+console.log('✅ Bakery page initialized successfully!');
+console.log('✅ Search bar ready! Type to filter products.');
+console.log('✅ Payment modal integrated! Click checkout to try it.');
+</script>
+</body>
+</html>

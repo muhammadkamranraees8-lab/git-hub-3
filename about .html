@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us – London Bakers & Sweets</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&family=Cormorant+Garamond:ital,wght@0,400;1,400;1,600&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --cream:       #FAF6EF;
+      --cream-dark:  #F2EBE0;
+      --brown:       #4A2C17;
+      --brown-dark:  #2c1a0e;
+      --brown-light: #9B6B3A;
+      --gold:        #D4A843;
+      --gold-light:  #E8C878;
+      --gold-soft:   #C8973A;
+      --pink:        #F2D5C4;
+      --white:       #FFFFFF;
+      --text:        #2E1A0E;
+      --text-mid:    #7A5C44;
+      --gradient-hero: linear-gradient(135deg, #2c1a0e 0%, #7b3f1e 100%);
+      --gradient-gold: linear-gradient(135deg, #d4a843, #f0c97a, #d4a843);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      cursor: none;
+      overflow-x: hidden;
+    }
+
+    /* ── CURSOR ── */
+    #cursor-outer {
+      position: fixed; top: 0; left: 0; z-index: 9999;
+      width: 36px; height: 36px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: width .3s, height .3s, border-color .3s;
+    }
+    #cursor-inner {
+      position: fixed; top: 0; left: 0; z-index: 10000;
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+    }
+
+    /* ── LOADER (bar style) ── */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: var(--brown-dark);
+      z-index: 99997;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      letter-spacing: 4px;
+      animation: loaderPulse 1.5s ease-in-out infinite;
+    }
+    .loader-bar {
+      width: 200px; height: 3px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 2px;
+      margin-top: 20px;
+      overflow: hidden;
+    }
+    .loader-progress {
+      height: 100%;
+      background: var(--gradient-gold);
+      border-radius: 2px;
+      animation: loaderFill 2s ease forwards;
+    }
+    @keyframes loaderPulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(0.97)} }
+    @keyframes loaderFill { 0%{width:0} 100%{width:100%} }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 900;
+      background: rgba(44,26,14,.96);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 68px;
+      box-shadow: 0 2px 24px rgba(0,0,0,.35);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold); font-size: 1.25rem;
+      text-decoration: none; letter-spacing: 1px;
+    }
+    .nav-logo span { display: block; font-size: .75rem; color: var(--gold-light); letter-spacing: 4px; font-style: italic; }
+    .nav-links { display: flex; gap: 26px; list-style: none; }
+    .nav-links a {
+      color: #fdf6ec; text-decoration: none;
+      font-size: .85rem; letter-spacing: 1px; text-transform: uppercase;
+      position: relative; padding-bottom: 4px; transition: color .3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px; background: var(--gold); transition: width .3s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+    /* ── HERO ── */
+    .about-hero {
+      min-height: 55vh;
+      background: var(--gradient-hero);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; position: relative; overflow: hidden;
+      padding-top: 68px;
+    }
+    .hero-bg-img {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=1600&q=80') center/cover;
+      opacity: .18;
+    }
+    .hero-content { position: relative; z-index: 2; padding: 60px 24px; }
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid rgba(212,168,67,.5);
+      color: var(--gold-light);
+      font-size: .75rem; letter-spacing: 4px; text-transform: uppercase;
+      padding: 7px 20px; border-radius: 30px;
+      margin-bottom: 22px;
+    }
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      color: #fff; font-weight: 900; margin-bottom: 18px;
+    }
+    .hero-content h1 em { color: var(--gold); font-style: italic; }
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; color: rgba(253,246,236,.8);
+      font-style: italic; max-width: 580px; margin: 0 auto;
+    }
+
+    /* ── SHARED SECTION STYLES ── */
+    section { padding: 90px 5%; }
+    .section-tag {
+      font-size: .72rem; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      color: var(--brown); margin-bottom: 14px; line-height: 1.2;
+    }
+    .section-title em { color: var(--gold); font-style: italic; }
+    .section-header { margin-bottom: 50px; }
+    .section-divider {
+      display: flex; align-items: center; gap: 12px; margin-top: 18px;
+    }
+    .section-divider.center { justify-content: center; }
+    .divider-line { flex: 1; max-width: 60px; height: 1px; background: var(--gold); }
+    .divider-icon { color: var(--gold); font-size: .9rem; }
+
+    /* ── STORY SECTION ── */
+    .about-preview {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 72px; align-items: center;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .about-img-stack { position: relative; }
+    .about-img-main {
+      width: 100%; height: 380px;
+      object-fit: cover; border-radius: 6px;
+      display: block;
+      box-shadow: 0 16px 48px rgba(74,44,23,.2);
+    }
+    .about-img-secondary {
+      position: absolute; bottom: -28px; right: -28px;
+      width: 48%; height: 200px;
+      object-fit: cover; border-radius: 6px;
+      border: 4px solid var(--cream);
+      box-shadow: 0 10px 32px rgba(74,44,23,.2);
+    }
+    .about-badge-float {
+      position: absolute; top: -22px; left: -22px;
+      width: 110px; height: 110px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      box-shadow: 0 8px 28px rgba(212,168,67,.4);
+      z-index: 3;
+    }
+    .badge-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; color: var(--brown-dark);
+      font-weight: 900; line-height: 1;
+    }
+    .badge-label {
+      font-size: .6rem; color: var(--brown-dark);
+      letter-spacing: 2px; text-transform: uppercase; text-align: center;
+    }
+    .about-text .section-title { color: var(--brown); }
+    .about-desc {
+      color: var(--text-mid); line-height: 1.9;
+      margin-bottom: 16px; font-size: .97rem;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.05rem;
+    }
+    .about-points {
+      list-style: none; margin-top: 22px;
+    }
+    .about-points li {
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(212,168,67,.15);
+      color: var(--text-mid); font-size: .9rem;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .about-points li::before {
+      content: '✦'; color: var(--gold); font-size: .65rem; flex-shrink: 0;
+    }
+
+    /* ── VALUES (dark bg) ── */
+    .values-section {
+      background: var(--brown-dark); padding: 90px 5%;
+    }
+    .values-section .section-tag { color: var(--gold-light); }
+    .values-section .section-title { color: #fff; }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px; margin-top: 10px;
+    }
+    .feature-item {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(212,168,67,.15);
+      border-radius: 16px; padding: 32px 26px;
+      text-align: center;
+      transition: background .3s, transform .3s;
+    }
+    .feature-item:hover { background: rgba(212,168,67,.1); transform: translateY(-5px); }
+    .feature-icon { font-size: 2.2rem; margin-bottom: 16px; }
+    .feature-title {
+      font-family: 'Playfair Display', serif;
+      color: #fff; font-size: 1.1rem; margin-bottom: 10px;
+    }
+    .feature-desc { color: rgba(255,255,255,.55); font-size: .88rem; line-height: 1.7; }
+
+    /* ── EVENTS ── */
+    .events-section { background: var(--cream-dark); padding: 90px 5%; }
+    .events-section .section-title { color: var(--brown); }
+    .hamper-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 26px; margin-top: 10px;
+    }
+    .hamper-card {
+      background: var(--white);
+      border: 1px solid rgba(212,168,67,.2);
+      border-radius: 16px; overflow: hidden;
+      transition: box-shadow .3s, transform .3s;
+    }
+    .hamper-card:hover { box-shadow: 0 14px 44px rgba(74,44,23,.13); transform: translateY(-5px); }
+    .hamper-img { width: 100%; height: 200px; object-fit: cover; display: block; }
+    .hamper-body { padding: 22px 24px; }
+    .hamper-tag {
+      display: inline-block;
+      background: rgba(212,168,67,.12);
+      color: var(--gold-soft);
+      font-size: .72rem; letter-spacing: 1px;
+      padding: 4px 12px; border-radius: 20px;
+      margin-bottom: 10px; text-transform: uppercase;
+    }
+    .hamper-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; color: var(--brown);
+      margin-bottom: 10px;
+    }
+    .hamper-meta { display: flex; align-items: center; gap: 10px; font-size: .78rem; color: var(--brown-light); }
+
+    /* ── STATS ── */
+    .stats-section {
+      background: var(--gradient-hero);
+      padding: 80px 5%; text-align: center;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 32px; max-width: 1000px; margin: 0 auto;
+    }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem; color: var(--gold);
+      font-weight: 900; line-height: 1;
+    }
+    .stat-label {
+      font-size: .78rem; letter-spacing: 2px;
+      text-transform: uppercase; color: rgba(255,255,255,.7);
+      margin-top: 10px;
+    }
+
+    /* ── TIMELINE ── */
+    .timeline-section { background: var(--cream); padding: 90px 5%; }
+    .timeline-inner { max-width: 780px; margin: 0 auto; }
+    .timeline { position: relative; padding-left: 36px; margin-top: 10px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 8px; bottom: 8px;
+      width: 2px; background: linear-gradient(to bottom, var(--gold), var(--pink));
+    }
+    .tl-item { position: relative; margin-bottom: 40px; }
+    .tl-dot {
+      position: absolute; left: -42px; top: 5px;
+      width: 14px; height: 14px;
+      background: var(--gold); border-radius: 50%;
+      border: 3px solid var(--cream);
+    }
+    .tl-year { font-size: .72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
+    .tl-item h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--brown); margin-bottom: 5px; }
+    .tl-item p { color: var(--text-mid); font-size: .9rem; line-height: 1.7; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--brown-dark); padding: 56px 5% 26px; }
+    .footer-container {
+      max-width: 1280px; margin: 0 auto;
+      padding: 0 0 2rem 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2.5rem;
+    }
+    .footer-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 600;
+      color: #f7e2c5; margin-bottom: 1rem;
+    }
+    .footer-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-weight: 500;
+      color: #f3d9b3; margin-bottom: 1.2rem;
+      position: relative; display: inline-block;
+    }
+    .footer-section h3:after {
+      content: ''; display: block;
+      width: 40px; height: 2px;
+      background: #d48f3b; margin-top: 8px; border-radius: 2px;
+    }
+    .footer-section p {
+      line-height: 1.6; font-size: 0.9rem;
+      color: #cfc6bb; margin-bottom: 0.75rem;
+    }
+    .footer-section ul { list-style: none; padding: 0; }
+    .footer-section ul li { margin-bottom: 0.65rem; }
+    .footer-section ul li a {
+      color: #dfd4c8; text-decoration: none;
+      font-size: 0.9rem; transition: all 0.2s ease;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .footer-section ul li a:hover { color: #f0bc7c; transform: translateX(4px); }
+    .footer-section a { color: #dfd4c8; text-decoration: none; transition: color 0.2s; }
+    .footer-section a:hover { color: #f0bc7c; }
+    .social-icons { display: flex; flex-wrap: wrap; gap: 15px; }
+    .social-icons a {
+      width: 50px; height: 50px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(230,180,120,0.2);
+      color: #e6b47a; font-size: 22px;
+      transition: all 0.3s ease; text-decoration: none;
+    }
+    .social-icons a:hover { background: #d48f3b; color: #fff; transform: translateY(-4px); }
+    .footer-bottom {
+      text-align: center; padding: 1.6rem 2rem 1.8rem;
+      border-top: 1px solid rgba(220, 190, 145, 0.2);
+      margin-top: 0.5rem; font-size: 0.8rem;
+      color: #a39381; letter-spacing: 0.3px;
+    }
+    .footer-bottom p { max-width: 1280px; margin: 0 auto; }
+
+    /* ── REVEAL ── */
+    .reveal        { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal-left   { opacity: 0; transform: translateX(-40px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal-right  { opacity: 0; transform: translateX(40px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible, .reveal-left.visible, .reveal-right.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .about-preview { grid-template-columns: 1fr; gap: 60px; }
+      .about-img-secondary { right: 0; }
+      .about-badge-float { left: 0; }
+      .footer-container { grid-template-columns: 1fr; gap: 28px; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 550px) {
+      .footer-container { text-align: center; }
+      .footer-section h3:after { margin-left: auto; margin-right: auto; }
+      .footer-section ul li a { justify-content: center; }
+      .social-icons { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div id="cursor-outer"></div>
+  <div id="cursor-inner"></div>
+
+  <!-- LOADER (bar style) -->
+  <div id="loader">
+    <div class="loader-logo"> OUR STORY 🤔</div>
+    <div class="loader-bar"><div class="loader-progress"></div></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#" class="nav-logo">London Bakers <span>&amp; Sweets</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about .html" class="active">About</a></li>
+      <li><a href="sweet.html">Sweets</a></li>
+      <li><a href="bakery.html">Bakery</a></li>
+      <li><a href="hamper.html">Gift Hampers</a></li>
+      <li><a href="contact .html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section class="about-hero">
+    <div class="hero-bg-img"></div>
+    <div class="hero-content reveal">
+      <div class="hero-badge">🌹 Est. 2010</div>
+      <h1>Our <em>Story</em></h1>
+      <p class="hero-sub">A family legacy of crafting sweetness and warmth for over 15 years</p>
+    </div>
+  </section>
+
+  <!-- ══ STORY ══ -->
+  <section style="background:var(--cream); padding:90px 5%;">
+    <div class="about-preview">
+      <div class="about-img-stack reveal-left">
+        <img class="about-img-main" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80" alt="Baking">
+        <img class="about-img-secondary" src="https://images.unsplash.com/photo-1631206753348-db44968fd440?w=500&q=80" alt="Pastry">
+        <div class="about-badge-float">
+          <span class="badge-number">15+</span>
+          <span class="badge-label">Years<br>Serving</span>
+        </div>
+      </div>
+      <div class="about-text reveal-right">
+        <div class="section-header">
+          <div class="section-tag">✦ Family Legacy</div>
+          <h2 class="section-title">From Our Kitchen <em>To Your Heart</em></h2>
+          <div class="section-divider">
+            <div class="divider-line"></div>
+            <div class="divider-icon">🌹</div>
+          </div>
+        </div>
+        <p class="about-desc">"London Bakers &amp; Sweets was born from a simple dream — to share the warmth of home-baked goods with our community. In 2010, founder Tariq Hassan opened our first small shop in East London with just three signature recipes."</p>
+        <p class="about-desc">"Today, we serve thousands of families across London, but our commitment remains the same: every item is made with premium ingredients, traditional techniques, and endless love."</p>
+        <ul class="about-points">
+          <li>Established 2010 in East London by the Hassan Family</li>
+          <li>Halal certified — welcoming all communities</li>
+          <li>Over 200 products across bakery and sweets ranges</li>
+          <li>Custom orders for weddings, Eid, birthdays &amp; events</li>
+          <li>Same-day delivery across London</li>
+          <li>Multiple award-winning recipes</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MISSION / VALUES ══ -->
+  <section class="values-section">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="section-header reveal" style="text-align:center;">
+        <div class="section-tag">✦ What We Stand For</div>
+        <h2 class="section-title">Our Mission <em>&amp; Values</em></h2>
+        <div class="section-divider center">
+          <div class="divider-line"></div>
+          <div class="divider-icon">⭐</div>
+          <div class="divider-line"></div>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-item reveal">
+          <div class="feature-icon">🌿</div>
+          <div class="feature-title">Natural Ingredients</div>
+          <div class="feature-desc">We use only the finest natural ingredients — no artificial colours, preservatives, or flavourings. Ever.</div>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-icon">🤝</div>
+          <div class="feature-title">Community First</div>
+          <div class="feature-desc">Proudly serving all London communities. We believe great food brings people together regardless of background.</div>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-icon">🏆</div>
+          <div class="feature-title">Uncompromising Quality</div>
+          <div class="feature-desc">Award-winning recipes crafted daily. Every product passes strict quality checks before it reaches you.</div>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-icon">💚</div>
+          <div class="feature-title">Sustainability</div>
+          <div class="feature-desc">Eco-friendly packaging, local supplier partnerships, and minimal food waste practices guide our operations.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ STATS ══ -->
+  <section class="stats-section">
+    <div class="features-grid">
+      <div class="reveal">
+        <div class="stat-number" data-target="15" data-suffix="+">0+</div>
+        <div class="stat-label">Years of Excellence</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-number" data-target="200" data-suffix="+">0+</div>
+        <div class="stat-label">Products</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-number" data-target="5000" data-suffix="+">0+</div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-number" data-target="12" data-suffix="">0</div>
+        <div class="stat-label">Awards Won</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TIMELINE ══ -->
+  <section class="timeline-section">
+    <div class="timeline-inner">
+      <div class="section-header reveal">
+        <div class="section-tag">✦ Our Journey</div>
+        <h2 class="section-title">Milestones <em>&amp; Memories</em></h2>
+        <div class="section-divider">
+          <div class="divider-line"></div>
+          <div class="divider-icon">🎂</div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <p class="tl-year">2010</p>
+          <h3>The Very First Loaf</h3>
+          <p>London Bakers &amp; Sweets opens its doors in East London with just three core products — sourdough, shortbread, and gulab jamun.</p>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <p class="tl-year">2013</p>
+          <h3>Sweets Counter Launched</h3>
+          <p>We expanded to a dedicated sweets counter, introducing halwa, barfi, and festive seasonal specials loved by the community.</p>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <p class="tl-year">2016</p>
+          <h3>Gift Hampers Begin</h3>
+          <p>Our curated gift hamper range launched ahead of Eid — selling out within hours and becoming an annual highlight.</p>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <p class="tl-year">2020</p>
+          <h3>Going Online</h3>
+          <p>Launched our first website and delivery service, reaching customers across Greater London during a challenging year.</p>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <p class="tl-year">2024</p>
+          <h3>Redesigned &amp; Renewed</h3>
+          <p>A fresh look, new packaging, and an expanded bakery menu — ready for the next chapter of London Bakers &amp; Sweets.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ EVENTS ══ -->
+  <section class="events-section">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="section-header reveal" style="text-align:center;">
+        <div class="section-tag">✦ Calendar</div>
+        <h2 class="section-title">Events <em>&amp; Occasions</em></h2>
+        <div class="section-divider center">
+          <div class="divider-line"></div>
+          <div class="divider-icon">📅</div>
+          <div class="divider-line"></div>
+        </div>
+      </div>
+      <div class="hamper-grid">
+        <div class="hamper-card reveal">
+          <img class="hamper-img" src="data:image/jpeg;base64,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" alt="Eid Celebration">
+          <div class="hamper-body">
+            <span class="hamper-tag">🌙 Upcoming</span>
+            <div class="hamper-name">Eid Ul Adha Celebration</div>
+            <p style="font-size:.88rem;color:var(--text-mid);margin-bottom:14px;line-height:1.7;">Special discounts up to 30% on all hampers and sweets for Eid. Custom packaging and gifting available.</p>
+            <div class="hamper-meta"><span>📅 June 2025</span><span>·</span><span>30% Off</span></div>
+          </div>
+        </div>
+        <div class="hamper-card reveal">
+          <img class="hamper-img" src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=600&q=80" alt="Wedding Catering">
+          <div class="hamper-body">
+            <span class="hamper-tag">💍 Services</span>
+            <div class="hamper-name">Wedding &amp; Event Catering</div>
+            <p style="font-size:.88rem;color:var(--text-mid);margin-bottom:14px;line-height:1.7;">Custom cakes, sweets platters, and full bakery catering for your special day. Book 2 weeks in advance.</p>
+            <div class="hamper-meta"><span>📞 Call to book</span></div>
+          </div>
+        </div>
+        <div class="hamper-card reveal">
+          <img class="hamper-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Baking Classes">
+          <div class="hamper-body">
+            <span class="hamper-tag">🎓 Workshop</span>
+            <div class="hamper-name">Baking Masterclasses</div>
+            <p style="font-size:.88rem;color:var(--text-mid);margin-bottom:14px;line-height:1.7;">Join our monthly baking workshops. Learn to make traditional sweets and pastries from our master baker.</p>
+            <div class="hamper-meta"><span>📅 Every Last Saturday</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h2>London Bakers & Sweets</h2>
+        <p>Bringing sweetness to every celebration with freshly baked cakes, pastries, cookies, traditional sweets, and premium gift hampers.</p>
+        <p style="margin-top:8px; font-style:italic; font-size:0.85rem;">🧁 Artisan bakery & authentic mithai — since 2010.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">🏠 Home</a></li>
+          <li><a href="about .html">📖 About Us</a></li>
+          <li><a href="bakery.html">🥖 Bakery</a></li>
+          <li><a href="sweet.html">🍬 Sweets</a></li>
+          <li><a href="hamper.html">🎁 Gift Hampers</a></li>
+          <li><a href="contact .html">📞 Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Contact Information</h3>
+        <address>
+          📍 221B Baker Street,<br>London, NW1 6XE,<br>United Kingdom
+        </address>
+        <p style="margin-top:12px;">
+          📞 <a href="tel:+442079460857">+44 20 7946 0857</a><br>
+          ✉ <a href="mailto:hello@londonbakers.co.uk">hello@londonbakers.co.uk</a>
+        </p>
+        <p style="margin-top:10px; font-size:0.85rem;">
+          🕒 Mon–Sat: 7am – 8pm<br>
+          🕒 Sunday: 8am – 5pm
+        </p>
+      </div>
+      <div class="footer-section">
+     <div class="social-links social-icons">
+        <a href="https://facebook.com/londonbakersofficial" target="_blank">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+
+        <a href="https://instagram.com/londonbakers" target="_blank">
+            <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="https://x.com/londonbakers" target="_blank">
+            <i class="fab fa-x-twitter"></i>
+        </a>
+
+        <a href="https://youtube.com/@londonbakers" target="_blank">
+            <i class="fab fa-youtube"></i>
+        </a>
+
+        <a href="https://linkedin.com/company/londonbakers" target="_blank">
+            <i class="fab fa-linkedin-in"></i>
+        </a>
+
+        <a href="https://tiktok.com/@londonbakers" target="_blank">
+            <i class="fab fa-tiktok"></i>
+        </a>
+    </div>
+    </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 London Bakers & Sweets. All Rights Reserved. | Artisan bakery & traditional sweets — handcrafted with love in London.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ── CURSOR ── */
+    const outer = document.getElementById('cursor-outer');
+    const inner = document.getElementById('cursor-inner');
+    let mx = 0, my = 0, ox = 0, oy = 0;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      inner.style.left = mx + 'px';
+      inner.style.top  = my + 'px';
+    });
+    (function animOuter() {
+      ox += (mx - ox) * 0.12;
+      oy += (my - oy) * 0.12;
+      outer.style.left = ox + 'px';
+      outer.style.top  = oy + 'px';
+      requestAnimationFrame(animOuter);
+    })();
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        outer.style.width = '52px'; outer.style.height = '52px';
+        outer.style.borderColor = 'var(--gold-light)';
+        inner.style.transform = 'translate(-50%,-50%) scale(1.6)';
+      });
+      el.addEventListener('mouseleave', () => {
+        outer.style.width = '36px'; outer.style.height = '36px';
+        outer.style.borderColor = 'var(--gold)';
+        inner.style.transform = 'translate(-50%,-50%) scale(1)';
+      });
+    });
+
+    /* ── LOADER (bar) ── */
+    window.addEventListener('load', () => {
+      setTimeout(() => document.getElementById('loader').classList.add('hidden'), 1800);
+    });
+
+    /* ── SCROLL REVEAL ── */
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 90);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach(r => io.observe(r));
+
+    /* ── COUNTER ANIMATION ── */
+    function animateCounter(el) {
+      const target  = parseInt(el.dataset.target);
+      const suffix  = el.dataset.suffix || '';
+      const duration = 1800;
+      const start   = performance.now();
+      function update(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(ease * target) + suffix;
+        if (progress < 1) requestAnimationFrame(update);
+        else el.textContent = target + suffix;
+      }
+      requestAnimationFrame(update);
+    }
+    const counterObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('[data-target]').forEach(animateCounter);
+          counterObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.stats-section').forEach(s => counterObs.observe(s));
+  </script>
+</body>
+</html>
